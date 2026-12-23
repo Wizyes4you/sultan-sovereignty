@@ -7,7 +7,12 @@ export interface DocumentedErrorState {
 export const DOCUMENTED_ERROR_STATES: DocumentedErrorState[] = [
   {
     id: "pi-sdk",
-    matches: ["pi sdk not available", "pi.init", "pi.authenticate", "open this app inside the pi browser"],
+    matches: [
+      "pi sdk not available",
+      "pi.init",
+      "pi.authenticate",
+      "open this app inside the pi browser",
+    ],
     guidance:
       "Pi SDK not available: open Sultan inside Pi Browser, confirm the official Pi SDK loaded, then reconnect the wallet.",
   },
@@ -25,7 +30,12 @@ export const DOCUMENTED_ERROR_STATES: DocumentedErrorState[] = [
   },
   {
     id: "payment-completion",
-    matches: ["complete failed", "missing paymentid or txid", "completion", "transaction not completed"],
+    matches: [
+      "complete failed",
+      "missing paymentid or txid",
+      "completion",
+      "transaction not completed",
+    ],
     guidance:
       "Payment completion: check the transaction in Pi Browser and confirm its on-chain status before retrying. Keep the transaction ID private when asking for help.",
   },
@@ -64,7 +74,10 @@ export function sanitizeTroubleshootingText(value: string): string {
     .trim();
 }
 
-export function getRelevantDocumentedErrorStates(issue: string, errorMessage?: string): DocumentedErrorState[] {
+export function getRelevantDocumentedErrorStates(
+  issue: string,
+  errorMessage?: string,
+): DocumentedErrorState[] {
   const searchText = `${issue} ${errorMessage ?? ""}`.toLowerCase();
   const matched = DOCUMENTED_ERROR_STATES.filter((state) =>
     state.matches.some((phrase) => searchText.includes(phrase)),

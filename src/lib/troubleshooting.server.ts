@@ -43,21 +43,36 @@ function getGatewayFailure(error: unknown): { status?: number; message: string }
   const message = upstreamMessage ?? (typeof details.message === "string" ? details.message : "");
 
   if (status === 401) {
-    return { status, message: "The troubleshooting service is not configured. Please contact app support." };
+    return {
+      status,
+      message: "The troubleshooting service is not configured. Please contact app support.",
+    };
   }
   if (status === 402 || status === 403) {
     return {
       status,
-      message: message || "The troubleshooting service is currently unavailable due to an access or account restriction.",
+      message:
+        message ||
+        "The troubleshooting service is currently unavailable due to an access or account restriction.",
     };
   }
   if (status === 429) {
-    return { status, message: "The troubleshooting service is busy. Please wait before submitting again." };
+    return {
+      status,
+      message: "The troubleshooting service is busy. Please wait before submitting again.",
+    };
   }
   if (status !== undefined && status >= 500) {
-    return { status, message: "The troubleshooting service is temporarily unavailable. Please try again later." };
+    return {
+      status,
+      message: "The troubleshooting service is temporarily unavailable. Please try again later.",
+    };
   }
-  return { status, message: "The troubleshooting request could not be completed. Review your description and try again." };
+  return {
+    status,
+    message:
+      "The troubleshooting request could not be completed. Review your description and try again.",
+  };
 }
 
 export async function generateTroubleshootingAdvice(input: {
@@ -69,7 +84,10 @@ export async function generateTroubleshootingAdvice(input: {
 }): Promise<{ ok: true; advice: string } | { ok: false; message: string }> {
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) {
-    return { ok: false, message: "The troubleshooting service is not configured. Please contact app support." };
+    return {
+      ok: false,
+      message: "The troubleshooting service is not configured. Please contact app support.",
+    };
   }
 
   const runIdFetch = createRunIdFetch(input.request.headers.get(RUN_ID_HEADER) ?? undefined);
@@ -119,7 +137,10 @@ export async function generateTroubleshootingAdvice(input: {
     });
     const advice = (await result.text).trim();
     if (!advice) {
-      return { ok: false, message: "No troubleshooting steps were returned. Please try again later." };
+      return {
+        ok: false,
+        message: "No troubleshooting steps were returned. Please try again later.",
+      };
     }
     return { ok: true, advice };
   } catch (error) {

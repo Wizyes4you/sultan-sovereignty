@@ -1,29 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-const PRODUCTION_ORIGIN = "https://sultanfacf5238.pinet.com";
-const ALLOWED_ORIGINS = new Set([
-  PRODUCTION_ORIGIN,
-  "http://localhost:3000",
-  "http://localhost:5173",
-]);
-const PI_API_BASE = "https://api.minepi.com";
-
-function corsHeaders(origin: string | null): Record<string, string> {
-  const allow = origin && ALLOWED_ORIGINS.has(origin) ? origin : PRODUCTION_ORIGIN;
-  return {
-    "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Access-Control-Allow-Credentials": "true",
-    Vary: "Origin",
-  };
-}
-
-function requirePiKey(): string {
-  const k = process.env.PI_API_KEY;
-  if (!k) throw new Error("PI_API_KEY is not configured");
-  return k;
-}
+import { PI_UID_COOKIE, corsHeaders, jsonResponse, readCookie } from "@/lib/http.server";
+import {
+  PAYMENT_ID_RE,
+  TXID_RE,
+  completePiPayment,
+  fetchPiPayment,
+} from "@/lib/pi-payments.server";
 
 export const Route = createFileRoute("/api/payments/complete")({
   server: {
@@ -32,32 +14,36 @@ export const Route = createFileRoute("/api/payments/complete")({
         new Response(null, { status: 204, headers: corsHeaders(request.headers.get("origin")) }),
       POST: async ({ request }) => {
         const cors = corsHeaders(request.headers.get("origin"));
-        const json = (body: unknown, status = 200) =>
-          new Response(JSON.stringify(body), {
-            status,
-            headers: { "Content-Type": "application/json", ...cors },
-          });
+        const json = (body: unknown, status = 200) => jsonResponse(body, status, cors);
 
         let paymentId: string | undefined;
         let txid: string | undefined;
         try {
           const body = (await request.json()) as { paymentId?: unknown; txid?: unknown };
-          if (typeof body.paymentId === "string") paymentId = body.paymentId;
-          if (typeof body.txid === "string") txid = body.txid;
+          if (typeof body.paymentId === "string" && PAYMENT_ID_RE.test(body.paymentId)) {
+            paymentId = body.paymentId;
+          }
+          if (typeof body.txid === "string" && TXID_RE.test(body.txid)) txid = body.txid;
         } catch {
           return json({ error: "Invalid JSON" }, 400);
         }
-        if (!paymentId || !txid) return json({ error: "Missing paymentId or txid" }, 400);
+        if (!paymentId || !txid)
+          return json({ error: "Missing or invalid paymentId or txid" }, 400);
 
         try {
-          const res = await fetch(`${PI_API_BASE}/v2/payments/${paymentId}/complete`, {
-            method: "POST",
-            headers: {
-              Authorization: `Key ${requirePiKey()}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ txid }),
-          });
+          // Verify the completion against Pi's own record instead of trusting
+          // the transaction id the browser sent.
+          const payment = await fetchPiPayment(paymentId);
+
+          const sessionUid = readCookie(request, PI_UID_COOKIE);
+          if (!sessionUid || sessionUid !== payment.user_uid) {
+            return json({ error: "Payment does not belong to the active Pi session" }, 403);
+          }
+          if (payment.transaction?.txid && payment.transaction.txid !== txid) {
+            return json({ error: "txid does not match the payment transaction" }, 400);
+          }
+
+          const res = await completePiPayment(paymentId, txid);
           if (!res.ok) {
             const text = await res.text();
             return json({ error: `Pi complete failed (${res.status}): ${text}` }, 502);

@@ -44,9 +44,9 @@ export const Route = createFileRoute("/contact")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://sultan-core.lovable.app/contact" },
+      { property: "og:url", content: "https://sultan-sovereignty.vercel.app/contact" },
     ],
-    links: [{ rel: "canonical", href: "https://sultan-core.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: "https://sultan-sovereignty.vercel.app/contact" }],
   }),
   component: ContactPage,
 });
@@ -125,8 +125,15 @@ function ContactPage() {
                 />
               </svg>
             </div>
-            <p className="text-xs uppercase tracking-wider text-amber-200/70">Email</p>
-            <p className="mt-1 text-sm font-medium text-white">support@sultan-core.lovable.app</p>
+            <p className="text-xs uppercase tracking-wider text-amber-200/70">GitHub</p>
+            <a
+              href="https://github.com/Wizyes4you/sultan-sovereignty"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 block text-sm font-medium text-white underline-offset-4 hover:underline"
+            >
+              Wizyes4you/sultan-sovereignty
+            </a>
           </div>
           <div className="sultan-glass rounded-2xl p-5 text-center">
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/20 text-amber-300">

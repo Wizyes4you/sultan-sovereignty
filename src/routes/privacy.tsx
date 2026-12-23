@@ -118,5 +118,3 @@ function PrivacyPage() {
     </main>
   );
 }
-
-export default PrivacyPage;

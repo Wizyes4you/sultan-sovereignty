@@ -1,23 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-const PRODUCTION_ORIGIN = "https://sultanfacf5238.pinet.com";
-
-const ALLOWED_ORIGINS = new Set([
-  PRODUCTION_ORIGIN,
-  "http://localhost:3000",
-  "http://localhost:5173",
-]);
-
-function corsHeaders(origin: string | null): Record<string, string> {
-  const allow = origin && ALLOWED_ORIGINS.has(origin) ? origin : PRODUCTION_ORIGIN;
-  return {
-    "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Access-Control-Allow-Credentials": "true",
-    Vary: "Origin",
-  };
-}
+import { PI_UID_COOKIE, corsHeaders, jsonResponse } from "@/lib/http.server";
 
 export const Route = createFileRoute("/api/establish-session")({
   server: {
@@ -30,11 +12,7 @@ export const Route = createFileRoute("/api/establish-session")({
       },
       POST: async ({ request }) => {
         const cors = corsHeaders(request.headers.get("origin"));
-        const json = (body: unknown, status = 200) =>
-          new Response(JSON.stringify(body), {
-            status,
-            headers: { "Content-Type": "application/json", ...cors },
-          });
+        const json = (body: unknown, status = 200) => jsonResponse(body, status, cors);
 
         let accessToken: string | undefined;
         try {
@@ -53,27 +31,40 @@ export const Route = createFileRoute("/api/establish-session")({
         if (!meRes.ok) {
           return json({ error: "Pi token verification failed" }, 401);
         }
-        const me = (await meRes.json()) as { uid: string; username: string };
+        const me = (await meRes.json()) as { uid?: unknown; username?: unknown };
+        if (typeof me.uid !== "string" || me.uid.length === 0) {
+          return json({ error: "Pi token verification failed" }, 401);
+        }
 
-        // Set an httpOnly cookie scoped to this app. For full session
-        // encryption, swap to useSession from @tanstack/react-start/server.
+        // SameSite=None + Secure are required when the app runs inside the Pi
+        // Browser on a different origin; plain http://localhost dev cannot set
+        // Secure cookies, so fall back to Lax there.
+        const isHttps =
+          new URL(request.url).protocol === "https:" ||
+          request.headers.get("x-forwarded-proto") === "https";
         const cookie = [
-          `pi_uid=${encodeURIComponent(me.uid)}`,
+          `${PI_UID_COOKIE}=${encodeURIComponent(me.uid)}`,
           "Path=/",
           "HttpOnly",
-          "Secure",
-          "SameSite=None",
+          `SameSite=${isHttps ? "None" : "Lax"}`,
+          ...(isHttps ? ["Secure"] : []),
           `Max-Age=${60 * 60 * 24 * 7}`,
         ].join("; ");
 
-        return new Response(JSON.stringify({ uid: me.uid, username: me.username }), {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
-            "Set-Cookie": cookie,
-            ...cors,
+        return new Response(
+          JSON.stringify({
+            uid: me.uid,
+            username: typeof me.username === "string" ? me.username : undefined,
+          }),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json",
+              "Set-Cookie": cookie,
+              ...cors,
+            },
           },
-        });
+        );
       },
     },
   },

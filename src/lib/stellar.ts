@@ -5,10 +5,10 @@
 export const BASE_FEE_STROOPS = 100;
 export const RECONSTRUCTION_BPS = 250; // 2.5%
 
-export function getDonationWallet(): string {
-  const w = process.env.DONATION_WALLET;
-  if (!w) throw new Error("DONATION_WALLET is not configured");
-  return w;
+// Optional: payment approval must keep working when no donation wallet is
+// configured, so the split reports `null` instead of throwing.
+export function getDonationWallet(): string | null {
+  return process.env.DONATION_WALLET || null;
 }
 
 export function computeReconstructionSplitSync(amount: number) {
