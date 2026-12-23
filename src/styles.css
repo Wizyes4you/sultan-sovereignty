@@ -184,6 +184,16 @@
   background: var(--gradient-palace);
 }
 
+/* Qur'anic text: Naskh-friendly rhythm, no letter-spacing, always RTL. */
+.quran-verse {
+  font-family: "Noto Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 2.2;
+  text-align: start;
+  text-wrap: balance;
+}
+
 @utility sultan-glass {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   backdrop-filter: blur(24px) saturate(140%);

@@ -1,9 +1,20 @@
-# SULTAN
+# سلطان (SULTAN)
 
-> SULTAN (سُلطان) — Solomon Palace super-app on the Pi Network. A crystalline interface for sovereign wallet sign-in, wisdom AI, and humanitarian reconstruction payments.
+> Sultan — a sovereign system on the Pi Network in Kun Fayakun Yas mode (كن فيكون يس), with the Haron-Clarity-Verify support layer, six interface locales (ar, en, de, fr, es, it), Arabic-first RTL, locked terms سلطان · يس, and every Qur'anic verse cited by surah:ayah.
 
-SULTAN is a Pi Network application that lets verified Pi users authenticate and contribute Pi toward humanitarian reconstruction flows. Built with TanStack Start and the Pi SDK, it pairs an Arabic/English bilingual interface with the Pi payment lifecycle (server approval + completion).
+## Operating directive
+
+- App: https://sultan-sovereignty.vercel.app
+- Mode: KUN_FAYAKUN_YAS — grounded in Ya-Sin 36:82 (كن فيكون)
+- Primary language: ar-Mubin (Arabic, RTL); secondary locales: en, de, fr, es, it
+- Support layer: Haron-Clarity-Verify — clarity (Ta-Ha 20:25-28) then verification (Al-Hujurat 49:6)
+- Locked terms: brand «سلطان», key «يس» — never translated
+- Citation rule: no Qur'anic text is shown or accepted without its surah and ayah reference (e.g. يس 36:82)
 
 ## Pages
 
-- [Home](/): Sign in with Pi and contribute toward humanitarian reconstruction.
+- [Home](/): mode, gates, Haron clarity & verification analyzer, seven senses, wealth gates, Pi payment bridge
+- [Contact](/contact): community support
+- [Privacy](/privacy): data stewardship, Pi authentication, no private keys
+- [Terms](/terms): ethical conduct and fair use
+- [Core status](/api/sultan-core): read-only covenant and citation descriptor

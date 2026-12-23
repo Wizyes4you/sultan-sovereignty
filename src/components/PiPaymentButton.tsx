@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createPiPayment, quoteGas, type GasQuote } from "@/lib/pi-client";
 import { Check, LoaderCircle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocale } from "@/lib/locale-context";
 
 type PaymentStatus = "idle" | "pending" | "success" | "error";
 
@@ -11,6 +12,8 @@ interface PiPaymentButtonProps {
 }
 
 export function PiPaymentButton({ userId = "yassinservice", userName }: PiPaymentButtonProps) {
+  const { copy } = useLocale();
+  const t = copy.paymentWidget;
   const [status, setStatus] = useState<PaymentStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const [transactionId, setTransactionId] = useState<string | null>(null);
@@ -87,13 +90,13 @@ export function PiPaymentButton({ userId = "yassinservice", userName }: PiPaymen
   const getButtonText = (): string => {
     switch (status) {
       case "pending":
-        return "Pending Blockchain Verification";
+        return t.pending;
       case "success":
-        return "✓ Transaction Successful";
+        return `✓ ${t.success}`;
       case "error":
-        return "Try Again";
+        return t.retry;
       default:
-        return "Sign & Stream Reconstruction Flow";
+        return t.sign;
     }
   };
 
@@ -115,25 +118,23 @@ export function PiPaymentButton({ userId = "yassinservice", userName }: PiPaymen
 
       {status === "success" && transactionId && (
         <div className="border-s-2 border-success bg-success/5 px-4 py-3">
-          <p className="text-xs font-medium text-foreground">Transaction ID</p>
+          <p className="text-xs font-medium text-foreground">{t.txId}</p>
           <p className="mt-1 break-all font-mono text-xs text-muted-foreground">{transactionId}</p>
           {donationAmount !== null && (
             <div className="mt-3 space-y-1.5 border-t border-border pt-3">
               <p className="text-xs text-muted-foreground">
-                <span className="font-semibold">Base Transaction:</span> 1.00 Pi
+                <span className="font-semibold">{t.base}:</span> 1.00 Pi
               </p>
               <p className="text-xs text-muted-foreground">
-                <span className="font-semibold">Humanitarian Donation (2.5%):</span>{" "}
-                {donationAmount.toFixed(4)} Pi
+                <span className="font-semibold">{t.donation}:</span> {donationAmount.toFixed(4)} Pi
               </p>
               <p className="text-xs font-semibold text-foreground">
-                Total Contributed: {(1 + donationAmount).toFixed(4)} Pi
+                {t.total}: {(1 + donationAmount).toFixed(4)} Pi
               </p>
               {gas && (
                 <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold">Network Gas Fee:</span>{" "}
-                  {gas.totalFeePi.toFixed(7)} Pi ({gas.totalFeeStroops} stroops · {gas.operations}{" "}
-                  op)
+                  <span className="font-semibold">{t.gas}:</span> {gas.totalFeePi.toFixed(7)} Pi (
+                  {gas.totalFeeStroops} stroops · {gas.operations} op)
                 </p>
               )}
             </div>
@@ -143,7 +144,7 @@ export function PiPaymentButton({ userId = "yassinservice", userName }: PiPaymen
 
       {status === "error" && error && (
         <div className="rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3">
-          <p className="text-xs font-medium text-destructive">Error:</p>
+          <p className="text-xs font-medium text-destructive">{t.error}:</p>
           <p className="text-xs text-destructive">{error}</p>
           <Button
             onClick={() => {
@@ -154,7 +155,7 @@ export function PiPaymentButton({ userId = "yassinservice", userName }: PiPaymen
             size="sm"
             className="mt-2"
           >
-            <RotateCcw /> Dismiss
+            <RotateCcw /> {t.dismiss}
           </Button>
         </div>
       )}
@@ -162,32 +163,38 @@ export function PiPaymentButton({ userId = "yassinservice", userName }: PiPaymen
       {status === "idle" && (
         <div className="space-y-2 text-xs text-muted-foreground">
           {/* Public reconstruction metadata — visible to every pioneer before signing */}
-          <div className="border border-border bg-background px-4 py-4 text-left">
-            <div className="mb-1 flex items-center justify-between">
-              <span className="text-[10px] font-semibold uppercase text-muted-foreground">
-                إعمار · Reconstruction Split
+          <div className="border border-border bg-background px-4 py-4 text-start">
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <span className="text-[10px] font-semibold text-muted-foreground">
+                {t.splitTitle}
               </span>
               <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
                 2.5%
               </span>
             </div>
             <div className="grid grid-cols-2 gap-1.5 text-[11px] text-muted-foreground">
-              <span>Base · أساس</span>
-              <span className="text-right font-mono">1.0000 Pi</span>
-              <span>Reconstruction · إعمار</span>
-              <span className="text-right font-mono">0.0250 Pi</span>
-              <span className="font-semibold">Total · مجموع</span>
-              <span className="text-right font-mono font-semibold">1.0250 Pi</span>
+              <span>{t.base}</span>
+              <span className="text-end font-mono" dir="ltr">
+                1.0000 Pi
+              </span>
+              <span>{t.donation}</span>
+              <span className="text-end font-mono" dir="ltr">
+                0.0250 Pi
+              </span>
+              <span className="font-semibold">{t.total}</span>
+              <span className="text-end font-mono font-semibold" dir="ltr">
+                1.0250 Pi
+              </span>
             </div>
             <p className="mt-3 border-t border-border pt-2.5 text-[10px] leading-relaxed text-muted-foreground">
-              The 2.5% flows transparently to humanitarian reconstruction (Gaza · Sudan) and is
-              recorded on-chain as payment metadata for every pioneer to witness.
+              {t.splitNote}
             </p>
           </div>
           {previewGas && (
-            <p className="text-center">
-              Mainnet gas: {previewGas.totalFeePi.toFixed(7)} Pi · {previewGas.baseFeeStroops}{" "}
-              stroops/op · est. total {previewGas.grossPi.toFixed(7)} Pi
+            <p className="text-center" dir="auto">
+              {t.gasPreview
+                .replace("{fee}", previewGas.totalFeePi.toFixed(7))
+                .replace("{gross}", previewGas.grossPi.toFixed(7))}
             </p>
           )}
         </div>
