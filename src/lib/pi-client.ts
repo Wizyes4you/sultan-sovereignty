@@ -6,7 +6,6 @@ export type { GasQuote } from "./pi-gas";
 
 export interface PiAuthResult {
   accessToken: string;
-  user: { uid: string; username: string };
 }
 
 interface PiPayment {
@@ -31,7 +30,7 @@ interface PiPaymentCallbacks {
 }
 
 interface PiSDK {
-  init: (opts: { version: string; sandbox?: boolean }) => Promise<void> | void;
+  init: (opts: { version: string }) => Promise<void> | void;
   authenticate: (
     scopes: string[],
     onIncompletePaymentFound: (payment: PiPayment) => void,
@@ -44,8 +43,6 @@ declare global {
     Pi?: PiSDK;
   }
 }
-
-const SANDBOX = false; // Mainnet
 
 // API routes live in this same deployment, so relative /api/* paths work on
 // every host (Vercel, the Pi pinet.com domain, localhost). Override with
@@ -101,7 +98,7 @@ export async function initPi(): Promise<void> {
       // The SDK script loads on every browser, but the host handshake only
       // answers inside the Pi Browser — bound it so the UI never spins forever.
       await withTimeout(
-        Promise.resolve(Pi.init({ version: "2.0", sandbox: SANDBOX })),
+        Promise.resolve(Pi.init({ version: "2.0" })),
         PI_INIT_TIMEOUT_MS,
         "Pi did not respond. Open this app inside the Pi Browser and try again.",
       );
@@ -143,11 +140,12 @@ export async function authenticatePi(): Promise<PiAuthResult> {
   const Pi = await waitForPi();
   // Outside the Pi Browser this promise never settles, so the "Connect Pi"
   // button would stay disabled forever. Reject after a bounded wait instead.
-  return withTimeout(
-    Promise.resolve(Pi.authenticate(["username", "payments"], onIncompletePaymentFound)),
+  const auth = await withTimeout(
+    Promise.resolve(Pi.authenticate(["username"], onIncompletePaymentFound)),
     PI_AUTH_TIMEOUT_MS,
     "Pi sign-in did not respond. Open this app inside the Pi Browser and try again.",
   );
+  return { accessToken: auth.accessToken };
 }
 
 export async function establishSession(accessToken: string) {

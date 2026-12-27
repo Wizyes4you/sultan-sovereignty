@@ -14,7 +14,7 @@ import { SevenSenses } from "@/components/SevenSenses";
 import { SignalSyncProvider } from "@/components/SignalSyncProvider";
 import { SovereignHeader, type WalletState } from "@/components/SovereignHeader";
 import { useLocale } from "@/lib/locale-context";
-import { authenticatePi, establishSession, initPi } from "@/lib/pi-client";
+import { authenticatePi, establishSession } from "@/lib/pi-client";
 import { sovereignCopy } from "@/lib/sovereign";
 import { throneCopy } from "@/lib/throne";
 
@@ -47,10 +47,9 @@ function Index() {
     setWallet("connecting");
     setError(null);
     try {
-      await initPi();
       const auth = await authenticatePi();
-      await establishSession(auth.accessToken);
-      setUsername(auth.user.username);
+      const user = await establishSession(auth.accessToken);
+      setUsername(user.username);
       setWallet("connected");
     } catch (err) {
       setError(err instanceof Error ? err.message : payment.errorFallback);
