@@ -1,35 +1,27 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Activity,
-  ArrowUpRight,
-  Eye,
-  Globe2,
-  LockKeyhole,
-  Network,
-  Radio,
-  ShieldCheck,
-  Sparkles,
-  Waves,
-  Wallet,
-} from "lucide-react";
+import { Globe2, LockKeyhole, Network, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HaronLayer } from "@/components/HaronLayer";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { NumericalAlignment } from "@/components/NumericalAlignment";
+import { PalaceHero } from "@/components/PalaceHero";
 import { PiPaymentButton } from "@/components/PiPaymentButton";
 import { QuranVerse } from "@/components/QuranVerse";
-import { COVENANT } from "@/lib/covenant";
+import { ReconstructionRadar } from "@/components/ReconstructionRadar";
+import { SevenSenses } from "@/components/SevenSenses";
+import { SovereignHeader, type WalletState } from "@/components/SovereignHeader";
 import { useLocale } from "@/lib/locale-context";
 import { authenticatePi, establishSession, initPi } from "@/lib/pi-client";
+import { sovereignCopy } from "@/lib/sovereign";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "سلطان — كن فيكون يس | السيادة المبينة" },
+      { title: "سلطان — صرح السلام | كن فيكون يس" },
       {
         name: "description",
         content:
-          "سلطان: منظومة سيادية واحدة على شبكة Pi بوضع «كن فيكون يس»، مع طبقة دعم «هارون» للوضوح والتحقق، وكل آية قرآنية تُذكر بمرجعها.",
+          "سلطان: صرح السلام الممرد على شبكة Pi بوضع «كن فيكون يس» — الحواس السبع، رادار الإعمار لغزة والسودان، الرقيمات الـ19 والوحدات الـ114، ومفتاح السيادة YS-361، مع طبقة هارون للوضوح والتحقق، وكل آية قرآنية تُذكر بمرجعها.",
       },
     ],
   }),
@@ -40,13 +32,12 @@ const GATE_ICONS = [Sparkles, Network, ShieldCheck] as const;
 
 function Index() {
   const { locale, dir, copy } = useLocale();
-  const { hero, gates, senses, wealth, payment, footer, nav, header, common } = copy;
+  const { gates, wealth, payment, footer, nav, common } = copy;
+  const sovereign = sovereignCopy(locale);
 
-  const [wallet, setWallet] = useState<"idle" | "connecting" | "connected">("idle");
+  const [wallet, setWallet] = useState<WalletState>("idle");
   const [username, setUsername] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [sensesActive, setSensesActive] = useState(false);
-  const [constitutionOpen, setConstitutionOpen] = useState(false);
 
   const connectWallet = async () => {
     setWallet("connecting");
@@ -63,10 +54,6 @@ function Index() {
     }
   };
 
-  const scrollToHaron = () => {
-    document.getElementById("haron")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <div
       id="top"
@@ -76,188 +63,10 @@ function Index() {
     >
       <div className="pointer-events-none fixed inset-0 opacity-30 [background-image:linear-gradient(rgba(245,210,122,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(245,210,122,.06)_1px,transparent_1px)] [background-size:72px_72px]" />
 
-      <header className="relative z-10 border-b border-white/10 px-5 py-5 lg:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-3" aria-label={COVENANT.lockedTerms.brand}>
-            <span className="grid size-10 place-items-center rounded-xl border border-[#f5d27a]/40 bg-[#f5d27a]/10 text-lg font-bold text-[#f5d27a] shadow-[0_0_24px_rgba(245,210,122,.2)]">
-              س
-            </span>
-            <span className="block">
-              <span className="block text-base font-semibold leading-none">
-                {COVENANT.lockedTerms.brand}
-              </span>
-              <span
-                className="mt-1 block text-[10px] uppercase tracking-[.25em] text-white/45"
-                dir="ltr"
-              >
-                SULTAN · UNIVERSAL OS
-              </span>
-            </span>
-          </Link>
-
-          <Button
-            onClick={connectWallet}
-            disabled={wallet === "connecting" || wallet === "connected"}
-            className="sultan-gold-btn h-9 rounded-lg px-4 text-xs"
-          >
-            <Wallet data-icon="inline-start" />
-            {wallet === "connected"
-              ? `@${username}`
-              : wallet === "connecting"
-                ? common.connecting
-                : common.connectPi}
-          </Button>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <nav
-            aria-label={nav.home}
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55"
-          >
-            <a href="#haron" className="transition-colors hover:text-[#f5d27a]">
-              {nav.support}
-            </a>
-            <a href="#gates" className="transition-colors hover:text-[#f5d27a]">
-              {nav.gates}
-            </a>
-            <a href="#payment" className="transition-colors hover:text-[#f5d27a]">
-              {nav.payment}
-            </a>
-            <Link to="/contact" className="transition-colors hover:text-[#f5d27a]">
-              {nav.contact}
-            </Link>
-            <Link to="/privacy" className="transition-colors hover:text-[#f5d27a]">
-              {nav.privacy}
-            </Link>
-            <Link to="/terms" className="transition-colors hover:text-[#f5d27a]">
-              {nav.terms}
-            </Link>
-          </nav>
-          <LanguageSwitcher className="ms-auto" />
-          <span
-            className="hidden items-center gap-2 text-[10px] uppercase tracking-[.18em] text-white/40 lg:flex"
-            dir="ltr"
-          >
-            <Radio className="size-3 text-[#f5d27a]" /> {header.modeBadge}
-            <span className="ms-2 size-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
-          </span>
-        </div>
-      </header>
+      <SovereignHeader wallet={wallet} username={username} onConnect={connectWallet} />
 
       <main className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-12 lg:px-12 lg:pt-20">
-        <section className="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
-          <div>
-            <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#f5d27a]/25 bg-[#f5d27a]/[.06] px-3 py-1.5 text-[11px] text-[#f5d27a]">
-              <Activity className="size-3" />
-              <span>{hero.badge}</span>
-              <span className="text-[#f5d27a]/45">·</span>
-              <span className="font-mono tracking-wide" dir="ltr">
-                {COVENANT.mode}
-              </span>
-            </div>
-
-            <h1 className="max-w-3xl">
-              <span className="block text-5xl font-semibold leading-[1.1] sm:text-7xl">
-                {COVENANT.lockedTerms.brand}
-              </span>
-              <span className="sultan-gold-text mt-3 block text-3xl font-semibold leading-[1.2] sm:text-5xl">
-                {hero.accent}
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/65 text-pretty">
-              {hero.body}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button className="sultan-gold-btn rounded-lg px-5" onClick={scrollToHaron}>
-                {hero.ctaPrimary} <ArrowUpRight data-icon="inline-end" />
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => setConstitutionOpen((open) => !open)}
-                aria-expanded={constitutionOpen}
-                aria-controls="sultan-covenant"
-                className="rounded-lg border-white/15 bg-white/5 text-white hover:bg-white/10"
-              >
-                {constitutionOpen ? hero.ctaConstitutionClose : hero.ctaConstitutionOpen}
-              </Button>
-            </div>
-
-            <div
-              id="sultan-covenant"
-              hidden={!constitutionOpen}
-              className="mt-5 max-w-xl rounded-xl border border-[#f5d27a]/20 bg-black/20 p-4 text-sm leading-7 text-white/70"
-            >
-              <p className="font-medium text-[#f5d27a]">{hero.constitutionTitle}</p>
-              <p className="mt-2">{hero.constitutionBody}</p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-white/50">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#f5d27a]/25 bg-[#f5d27a]/[.06] px-2.5 py-1 text-[#f5d27a]">
-                <LockKeyhole aria-hidden className="size-3" />
-                {hero.lockedLabel}:
-                <strong className="font-semibold">{COVENANT.lockedTerms.brand}</strong>·
-                <strong className="font-semibold">{COVENANT.lockedTerms.key}</strong>
-              </span>
-              <span>{hero.lockedBody}</span>
-            </div>
-
-            {error && (
-              <div
-                role="alert"
-                className="mt-4 flex flex-wrap items-center gap-3 text-xs text-rose-300"
-              >
-                <span>{error}</span>
-                <button
-                  type="button"
-                  className="underline underline-offset-4"
-                  onClick={() => setError(null)}
-                >
-                  {common.dismiss}
-                </button>
-              </div>
-            )}
-
-            <QuranVerse id={hero.verseKey} locale={locale} className="mt-8 max-w-xl" />
-          </div>
-
-          <div
-            role="img"
-            aria-label={`${COVENANT.lockedTerms.key} — ${hero.sealCaption}`}
-            className="relative mx-auto aspect-square w-full max-w-[390px]"
-          >
-            <div className="sultan-spin-slow absolute inset-5 rounded-full border border-dashed border-[#f5d27a]/20" />
-            <div
-              className="sultan-spin-slow absolute inset-16 rounded-full border border-[#a78bfa]/25"
-              style={{ animationDirection: "reverse" }}
-            />
-            <div className="sultan-glass sultan-pulse-glow absolute inset-24 grid place-items-center rounded-full border-[#f5d27a]/40">
-              <div className="text-center">
-                <p className="text-6xl font-semibold leading-none text-[#f5d27a]">
-                  {COVENANT.lockedTerms.key}
-                </p>
-                <p className="mt-2 text-[10px] text-white/55">{hero.sealCaption}</p>
-              </div>
-            </div>
-            <div className="absolute end-3 top-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center backdrop-blur">
-              <p className="text-2xl font-semibold leading-none text-[#f5d27a]">{hero.orbit}</p>
-              <p className="mt-1 text-[9px] text-white/50" dir="ltr">
-                SENSE SYNC
-              </p>
-            </div>
-            <div className="absolute start-2 top-1/2 -translate-y-1/2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[10px] text-white/55 backdrop-blur">
-              <Eye className="mb-1 size-3 text-[#f5d27a]" aria-hidden /> {hero.chipHudhudLabel}
-              <br />
-              <span className="text-white">{hero.chipHudhudStatus}</span>
-            </div>
-            <div className="absolute end-0 top-1/3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[10px] text-white/55 backdrop-blur">
-              <Waves className="mb-1 size-3 text-[#f5d27a]" aria-hidden /> {hero.chipRaghadanLabel}
-              <br />
-              <span className="text-white">{hero.chipRaghadanStatus}</span>
-            </div>
-          </div>
-        </section>
+        <PalaceHero error={error} onDismissError={() => setError(null)} />
 
         <section id="gates" aria-labelledby="gates-title" className="mt-16 scroll-mt-8">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -292,63 +101,16 @@ function Index() {
         </section>
 
         <div className="mt-4">
-          <HaronLayer />
+          <SevenSenses />
         </div>
 
-        <section aria-labelledby="senses-title" className="sultan-glass mt-4 rounded-2xl p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs text-[#f5d27a]">{senses.eyebrow}</p>
-              <h2 id="senses-title" className="mt-2 text-2xl font-semibold text-balance">
-                {senses.title}
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-7 text-white/55">{senses.body}</p>
-            </div>
-            <Button
-              onClick={() => setSensesActive(true)}
-              disabled={sensesActive}
-              className="sultan-gold-btn rounded-lg"
-            >
-              {sensesActive ? senses.activated : senses.activate}
-            </Button>
-          </div>
+        <ReconstructionRadar />
 
-          <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {senses.items.map((sense) => (
-              <div
-                key={sense.name}
-                className={`rounded-xl border p-3 transition-colors ${
-                  sensesActive
-                    ? "border-emerald-300/25 bg-emerald-300/[.06]"
-                    : "border-white/10 bg-black/10"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">{sense.name}</span>
-                  <span
-                    aria-hidden
-                    className={`size-1.5 rounded-full ${sensesActive ? "bg-emerald-300" : "bg-white/25"}`}
-                  />
-                </div>
-                <p className="mt-2 text-[10px] text-white/40">
-                  {senses.surahKey} · {sense.key}
-                </p>
-                {sensesActive && (
-                  <p className="mt-2 text-[10px] text-emerald-200">{senses.synced}</p>
-                )}
-              </div>
-            ))}
-          </div>
+        <NumericalAlignment />
 
-          <div aria-live="polite">
-            {sensesActive && (
-              <div className="mt-5 border-t border-white/10 pt-5">
-                <p className="text-xs text-[#f5d27a]">{senses.note}</p>
-                <QuranVerse id={senses.verseKey} locale={locale} className="mt-3 max-w-2xl" />
-              </div>
-            )}
-          </div>
-        </section>
+        <div className="mt-4">
+          <HaronLayer />
+        </div>
 
         <section className="mt-4 grid gap-4 lg:grid-cols-[1.25fr_.75fr]">
           <div className="sultan-glass rounded-2xl p-6">
@@ -415,6 +177,10 @@ function Index() {
 
       <footer className="relative z-10 border-t border-white/10 px-5 py-7 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-col gap-4">
+          <div>
+            <p className="mb-2 text-xs text-[#f5d27a]">{sovereign.footerVerse.intro}</p>
+            <QuranVerse id={sovereign.footerVerse.verseKey} locale={locale} className="max-w-3xl" />
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-white/50">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="font-semibold text-[#f5d27a]">{footer.line1}</span>

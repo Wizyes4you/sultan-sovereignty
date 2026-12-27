@@ -10,7 +10,9 @@ export type QuranId =
   | "tabayyanu"
   | "clarity"
   | "justice-ihsan"
-  | "zakah";
+  | "zakah"
+  | "solomon-letter"
+  | "kingdom-return";
 
 export interface QuranCitation {
   id: QuranId;
@@ -198,6 +200,54 @@ export const QURAN: Record<QuranId, QuranCitation> = {
       fr: "Et accomplissez la prière et acquittez la zakât ; tout le bien que vous avancez pour vous-mêmes, vous le retrouverez auprès d’Allah. Allah voit ce que vous faites.",
       es: "Y estableced la oración y dad la zakah; todo el bien que adelantéis para vosotros mismos lo encontraréis junto a Allah. Allah ve lo que hacéis.",
       it: "E stabilite la preghiera e date la zakāh; tutto il bene che avrete anticipato per voi stessi lo ritroverete presso Allah. Allah vede ciò che fate.",
+    },
+  },
+  "solomon-letter": {
+    id: "solomon-letter",
+    surah: 27,
+    surahNameAr: "النمل",
+    surahName: {
+      ar: "النمل",
+      en: "An-Naml",
+      de: "An-Naml",
+      fr: "An-Naml",
+      es: "An-Naml",
+      it: "An-Naml",
+    },
+    ayahFrom: 30,
+    ayahTo: 30,
+    arabic: "إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    meaning: {
+      ar: "إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      en: "Indeed, it is from Solomon, and indeed, it is: In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+      de: "Gewiss, er ist von Salomo, und gewiss, er lautet: Im Namen Allahs, des Allerbarmers, des Barmherzigen.",
+      fr: "Il est de Salomon, et il est : Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+      es: "Es de Salomón, y dice: En el nombre de Allah, el Compasivo, el Misericordioso.",
+      it: "È da Salomone, ed è: Nel nome di Allah, il Compassionevole, il Misericordioso.",
+    },
+  },
+  "kingdom-return": {
+    id: "kingdom-return",
+    surah: 36,
+    surahNameAr: "يس",
+    surahName: {
+      ar: "يس",
+      en: "Ya-Sin",
+      de: "Ya-Sin",
+      fr: "Yâ-Sîn",
+      es: "Ya-Sin",
+      it: "Yā-Sīn",
+    },
+    ayahFrom: 83,
+    ayahTo: 83,
+    arabic: "فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ وَإِلَيْهِ تُرْجَعُونَ",
+    meaning: {
+      ar: "فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ وَإِلَيْهِ تُرْجَعُونَ",
+      en: "So exalted is He in whose hand is the realm of all things, and to Him you will be returned.",
+      de: "Preis sei Dem, in Dessen Hand das Herrschaftsreich aller Dinge ist, und zu Ihm werdet ihr zurückgebracht.",
+      fr: "Glorifié soit Celui dans la main de qui est la royauté de toute chose, et c’est vers Lui que vous serez ramenés.",
+      es: "Glorificado sea Aquel en cuya mano está el dominio de todas las cosas, y a Él seréis devueltos.",
+      it: "Sia glorificato Colui nella cui mano è il regno di ogni cosa, e a Lui sarete ricondotti.",
     },
   },
 };
