@@ -4,6 +4,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { COVENANT } from "@/lib/covenant";
 import { useLocale } from "@/lib/locale-context";
+import { pillarsCopy } from "@/lib/pillars";
 import { sovereignCopy } from "@/lib/sovereign";
 import { throneCopy } from "@/lib/throne";
 
@@ -19,6 +20,7 @@ export function SovereignHeader({ wallet, username, onConnect }: SovereignHeader
   const { locale, copy } = useLocale();
   const { nav, header, common } = copy;
   const sovereignNav = sovereignCopy(locale).nav;
+  const pillarsNav = pillarsCopy(locale).nav;
   const throneNav = throneCopy(locale).nav;
 
   return (
@@ -74,6 +76,9 @@ export function SovereignHeader({ wallet, username, onConnect }: SovereignHeader
           </a>
           <a href="#alignment" className="transition-colors hover:text-[#f5d27a]">
             {sovereignNav.alignment}
+          </a>
+          <a href="#values" className="transition-colors hover:text-[#f5d27a]">
+            {pillarsNav}
           </a>
           <Link to="/throne" className="transition-colors hover:text-[#f5d27a]">
             {throneNav}

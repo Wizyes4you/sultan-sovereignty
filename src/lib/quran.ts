@@ -11,6 +11,7 @@ export type QuranId =
   | "clarity"
   | "justice-ihsan"
   | "zakah"
+  | "sibghat-allah"
   | "solomon-letter"
   | "kingdom-return";
 
@@ -200,6 +201,30 @@ export const QURAN: Record<QuranId, QuranCitation> = {
       fr: "Et accomplissez la prière et acquittez la zakât ; tout le bien que vous avancez pour vous-mêmes, vous le retrouverez auprès d’Allah. Allah voit ce que vous faites.",
       es: "Y estableced la oración y dad la zakah; todo el bien que adelantéis para vosotros mismos lo encontraréis junto a Allah. Allah ve lo que hacéis.",
       it: "E stabilite la preghiera e date la zakāh; tutto il bene che avrete anticipato per voi stessi lo ritroverete presso Allah. Allah vede ciò che fate.",
+    },
+  },
+  "sibghat-allah": {
+    id: "sibghat-allah",
+    surah: 2,
+    surahNameAr: "البقرة",
+    surahName: {
+      ar: "البقرة",
+      en: "Al-Baqarah",
+      de: "Al-Baqara",
+      fr: "Al-Baqara",
+      es: "Al-Baqara",
+      it: "Al-Baqara",
+    },
+    ayahFrom: 138,
+    ayahTo: 138,
+    arabic: "صِبْغَةَ اللَّهِ ۖ وَمَنْ أَحْسَنُ مِنَ اللَّهِ صِبْغَةً ۖ وَنَحْنُ لَهُ عَابِدُونَ",
+    meaning: {
+      ar: "صِبْغَةَ اللَّهِ ۖ وَمَنْ أَحْسَنُ مِنَ اللَّهِ صِبْغَةً ۖ وَنَحْنُ لَهُ عَابِدُونَ",
+      en: "[Our religion is] the coloring of Allah, and who is better than Allah in coloring? And we worship Him [alone].",
+      de: "Die Färbung Allahs! Und wer ist besser im Färben als Allah? Und wir dienen Ihm.",
+      fr: "La teinture d’Allah ! Et qui est meilleur qu’Allah pour teindre ? Et nous sommes Ses adorateurs.",
+      es: "¡El teñido de Allah! ¿Y quién es mejor que Allah para teñir? Y a Él adoramos.",
+      it: "Il battesimo di Allah! E chi è migliore di Allah nel battezzare? E noi Lo adoriamo.",
     },
   },
   "solomon-letter": {
