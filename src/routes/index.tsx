@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Globe2, LockKeyhole, Network, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CoreValuesAlignment } from "@/components/CoreValuesAlignment";
 import { HaronLayer } from "@/components/HaronLayer";
 import { NumericalAlignment } from "@/components/NumericalAlignment";
 import { PalaceHero } from "@/components/PalaceHero";
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "سلطان: صرح السلام الممرد على شبكة Pi بوضع «كن فيكون يس» — الحواس السبع، رادار الإعمار لغزة والسودان، الرقيمات الـ19 والوحدات الـ114، ومفتاح السيادة YS-361، مع طبقة هارون للوضوح والتحقق، وكل آية قرآنية تُذكر بمرجعها.",
+          "سلطان: صرح السلام الممرد على شبكة Pi بوضع «كن فيكون يس» — الحواس السبع، رادار الإعمار لغزة والسودان، الرقيمات الـ19 والوحدات الـ114، ومفتاح السيادة YS-361، ومواءمة أركان الدين الخمسة بوحدات المنظومة العاملة، مع طبقة هارون للوضوح والتحقق، وكل آية قرآنية تُذكر بمرجعها.",
       },
     ],
   }),
@@ -177,6 +178,8 @@ function Index() {
             <QuranVerse id={payment.verseKey} locale={locale} className="mt-2" />
           </div>
         </section>
+
+        <CoreValuesAlignment />
       </main>
 
       <footer className="relative z-10 border-t border-white/10 px-5 py-7 lg:px-12">
