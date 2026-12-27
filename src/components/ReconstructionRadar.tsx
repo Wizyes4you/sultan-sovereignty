@@ -74,8 +74,8 @@ export function ReconstructionRadar() {
         </span>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:items-center">
-        <div>
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:items-center">
+        <div className="min-w-0">
           <div
             role="group"
             aria-label={radar.scopeLabel}
@@ -224,7 +224,7 @@ export function ReconstructionRadar() {
           </p>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <div className="rounded-2xl border border-[#f5d27a]/20 bg-black/20 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs text-[#f5d27a]">{radar.feedTitle}</p>
