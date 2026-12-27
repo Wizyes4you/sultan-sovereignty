@@ -14,6 +14,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ThroneRouteImport } from './routes/throne'
 import { Route as ApiEstablishSessionRouteImport } from './routes/api/establish-session'
 import { Route as ApiReconstructionRouteImport } from './routes/api/reconstruction'
 import { Route as ApiSultanCoreRouteImport } from './routes/api/sultan-core'
@@ -44,6 +45,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThroneRoute = ThroneRouteImport.update({
+  id: '/throne',
+  path: '/throne',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiEstablishSessionRoute = ApiEstablishSessionRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/throne': typeof ThroneRoute
   '/api/establish-session': typeof ApiEstablishSessionRoute
   '/api/reconstruction': typeof ApiReconstructionRoute
   '/api/sultan-core': typeof ApiSultanCoreRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/throne': typeof ThroneRoute
   '/api/establish-session': typeof ApiEstablishSessionRoute
   '/api/reconstruction': typeof ApiReconstructionRoute
   '/api/sultan-core': typeof ApiSultanCoreRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/throne': typeof ThroneRoute
   '/api/establish-session': typeof ApiEstablishSessionRoute
   '/api/reconstruction': typeof ApiReconstructionRoute
   '/api/sultan-core': typeof ApiSultanCoreRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/throne'
     | '/api/establish-session'
     | '/api/reconstruction'
     | '/api/sultan-core'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/throne'
     | '/api/establish-session'
     | '/api/reconstruction'
     | '/api/sultan-core'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/throne'
     | '/api/establish-session'
     | '/api/reconstruction'
     | '/api/sultan-core'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ThroneRoute: typeof ThroneRoute
   ApiEstablishSessionRoute: typeof ApiEstablishSessionRoute
   ApiReconstructionRoute: typeof ApiReconstructionRoute
   ApiSultanCoreRoute: typeof ApiSultanCoreRoute
@@ -208,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/throne': {
+      id: '/throne'
+      path: '/throne'
+      fullPath: '/throne'
+      preLoaderRoute: typeof ThroneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/establish-session': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ThroneRoute: ThroneRoute,
   ApiEstablishSessionRoute: ApiEstablishSessionRoute,
   ApiReconstructionRoute: ApiReconstructionRoute,
   ApiSultanCoreRoute: ApiSultanCoreRoute,

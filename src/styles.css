@@ -368,3 +368,34 @@
 .feed-scroll-wrap:focus-within .feed-scroll {
   animation-play-state: paused;
 }
+
+/* ============ Throne Interface — module visuals ============ */
+
+@keyframes throne-bar {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes throne-flow {
+  from {
+    background-position: -45% 0;
+  }
+  to {
+    background-position: 145% 0;
+  }
+}
+
+@utility throne-bar {
+  transform-origin: bottom;
+  animation: throne-bar 1.3s ease-in-out infinite alternate;
+}
+
+@utility throne-flow {
+  background-size: 45% 100%;
+  background-repeat: no-repeat;
+  animation: throne-flow 2.8s linear infinite;
+}

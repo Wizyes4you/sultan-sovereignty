@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { COVENANT } from "@/lib/covenant";
 import { useLocale } from "@/lib/locale-context";
 import { sovereignCopy } from "@/lib/sovereign";
+import { throneCopy } from "@/lib/throne";
 
 export type WalletState = "idle" | "connecting" | "connected";
 
@@ -18,6 +19,7 @@ export function SovereignHeader({ wallet, username, onConnect }: SovereignHeader
   const { locale, copy } = useLocale();
   const { nav, header, common } = copy;
   const sovereignNav = sovereignCopy(locale).nav;
+  const throneNav = throneCopy(locale).nav;
 
   return (
     <header className="relative z-10 border-b border-white/10 px-5 py-5 lg:px-12">
@@ -73,6 +75,9 @@ export function SovereignHeader({ wallet, username, onConnect }: SovereignHeader
           <a href="#alignment" className="transition-colors hover:text-[#f5d27a]">
             {sovereignNav.alignment}
           </a>
+          <Link to="/throne" className="transition-colors hover:text-[#f5d27a]">
+            {throneNav}
+          </Link>
           <a href="#haron" className="transition-colors hover:text-[#f5d27a]">
             {nav.support}
           </a>
