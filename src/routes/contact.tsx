@@ -187,8 +187,13 @@ function ContactPage() {
                   placeholder={c.form.namePlaceholder}
                   className={inputClass}
                   aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "name-error" : undefined}
                 />
-                {errors.name && <p className="mt-1 text-xs text-red-300">{errors.name}</p>}
+                {errors.name && (
+                  <p id="name-error" role="alert" className="mt-1 text-xs text-red-300">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -207,8 +212,13 @@ function ContactPage() {
                   placeholder={c.form.emailPlaceholder}
                   className={inputClass}
                   aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                 />
-                {errors.email && <p className="mt-1 text-xs text-red-300">{errors.email}</p>}
+                {errors.email && (
+                  <p id="email-error" role="alert" className="mt-1 text-xs text-red-300">
+                    {errors.email}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -226,8 +236,13 @@ function ContactPage() {
                   placeholder={c.form.subjectPlaceholder}
                   className={inputClass}
                   aria-invalid={!!errors.subject}
+                  aria-describedby={errors.subject ? "subject-error" : undefined}
                 />
-                {errors.subject && <p className="mt-1 text-xs text-red-300">{errors.subject}</p>}
+                {errors.subject && (
+                  <p id="subject-error" role="alert" className="mt-1 text-xs text-red-300">
+                    {errors.subject}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -245,8 +260,13 @@ function ContactPage() {
                   rows={5}
                   className={inputClass}
                   aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? "message-error" : undefined}
                 />
-                {errors.message && <p className="mt-1 text-xs text-red-300">{errors.message}</p>}
+                {errors.message && (
+                  <p id="message-error" role="alert" className="mt-1 text-xs text-red-300">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <Button

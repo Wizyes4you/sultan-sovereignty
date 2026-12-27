@@ -61,6 +61,9 @@ function backendUrl(path: string): string {
 
 let initPromise: Promise<void> | null = null;
 
+const PI_INIT_TIMEOUT_MS = 12_000;
+const PI_AUTH_TIMEOUT_MS = 30_000;
+
 function waitForPi(timeoutMs = 8000): Promise<PiSDK> {
   return new Promise((resolve, reject) => {
     const start = Date.now();
@@ -75,12 +78,37 @@ function waitForPi(timeoutMs = 8000): Promise<PiSDK> {
   });
 }
 
+function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 export async function initPi(): Promise<void> {
   if (!initPromise) {
     initPromise = (async () => {
       const Pi = await waitForPi();
-      await Pi.init({ version: "2.0", sandbox: SANDBOX });
-    })();
+      // The SDK script loads on every browser, but the host handshake only
+      // answers inside the Pi Browser — bound it so the UI never spins forever.
+      await withTimeout(
+        Promise.resolve(Pi.init({ version: "2.0", sandbox: SANDBOX })),
+        PI_INIT_TIMEOUT_MS,
+        "Pi did not respond. Open this app inside the Pi Browser and try again.",
+      );
+    })().catch((error: unknown) => {
+      initPromise = null;
+      throw error;
+    });
   }
   return initPromise;
 }
@@ -113,7 +141,13 @@ function onIncompletePaymentFound(payment: PiPayment) {
 export async function authenticatePi(): Promise<PiAuthResult> {
   await initPi();
   const Pi = await waitForPi();
-  return Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+  // Outside the Pi Browser this promise never settles, so the "Connect Pi"
+  // button would stay disabled forever. Reject after a bounded wait instead.
+  return withTimeout(
+    Promise.resolve(Pi.authenticate(["username", "payments"], onIncompletePaymentFound)),
+    PI_AUTH_TIMEOUT_MS,
+    "Pi sign-in did not respond. Open this app inside the Pi Browser and try again.",
+  );
 }
 
 export async function establishSession(accessToken: string) {
