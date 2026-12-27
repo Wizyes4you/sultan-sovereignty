@@ -9,6 +9,7 @@ import { PiPaymentButton } from "@/components/PiPaymentButton";
 import { QuranVerse } from "@/components/QuranVerse";
 import { ReconstructionRadar } from "@/components/ReconstructionRadar";
 import { SevenSenses } from "@/components/SevenSenses";
+import { SignalSyncProvider } from "@/components/SignalSyncProvider";
 import { SovereignHeader, type WalletState } from "@/components/SovereignHeader";
 import { useLocale } from "@/lib/locale-context";
 import { authenticatePi, establishSession, initPi } from "@/lib/pi-client";
@@ -100,11 +101,13 @@ function Index() {
           </div>
         </section>
 
-        <div className="mt-4">
-          <SevenSenses />
-        </div>
+        <SignalSyncProvider>
+          <div className="mt-4">
+            <SevenSenses />
+          </div>
 
-        <ReconstructionRadar />
+          <ReconstructionRadar />
+        </SignalSyncProvider>
 
         <NumericalAlignment />
 

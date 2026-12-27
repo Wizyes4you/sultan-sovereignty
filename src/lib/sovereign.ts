@@ -38,6 +38,8 @@ export interface SovereignCopy {
     open: string;
     selectHint: string;
     streamNote: string;
+    syncedWithRadar: string;
+    radarProbe: string;
     gifts: string[];
   };
   radar: {
@@ -47,6 +49,11 @@ export interface SovereignCopy {
     scopeLabel: string;
     zones: { name: string; status: string; note: string }[];
     awaiting: string;
+    lastSignalLabel: string;
+    zoneIncoming: string;
+    syncOn: string;
+    syncOff: string;
+    probeHint: string;
     feedTitle: string;
     feedLabel: string;
     feed: string[];
@@ -98,6 +105,8 @@ const AR: SovereignCopy = {
     open: "بوابة مفتوحة",
     selectHint: "اختر بوابة",
     streamNote: "الإشارات محلية وتُعرض على المشهد فقط؛ لا يُرسل شيء إلى أي خادم.",
+    syncedWithRadar: "متزامن مع رادار الإعمار",
+    radarProbe: "سبر من الرادار",
     gifts: [
       "يرى الأثر قبل الخبر.",
       "يسمع النبأ ثم يتبيّن.",
@@ -118,6 +127,11 @@ const AR: SovereignCopy = {
       { name: "السودان", status: "قيد الرصد", note: "قناة الاستماع مفتوحة" },
     ],
     awaiting: "بانتظار إشارة موثّقة",
+    lastSignalLabel: "آخر إشارة",
+    zoneIncoming: "إشارة واردة · قيد التحقق",
+    syncOn: "متزامن مع الحواس السبع",
+    syncOff: "الحواس السبع في سكون",
+    probeHint: "المس قناةً على الشاشة لسبر الحواس السبع بإشارة",
     feedTitle: "بثّ الإعمار",
     feedLabel: "آخر تحديثات المنظومة",
     feed: [
@@ -180,6 +194,8 @@ const EN: SovereignCopy = {
     open: "Gate open",
     selectHint: "Choose a gate",
     streamNote: "Signals are local and visual only; nothing is sent to any server.",
+    syncedWithRadar: "Synced with the reconstruction radar",
+    radarProbe: "Radar probe",
     gifts: [
       "Sees the trace before the news.",
       "Hears the report, then verifies it.",
@@ -200,6 +216,11 @@ const EN: SovereignCopy = {
       { name: "Sudan", status: "Scanning", note: "Listening channel open" },
     ],
     awaiting: "Awaiting a verified signal",
+    lastSignalLabel: "Last signal",
+    zoneIncoming: "Signal incoming · under verification",
+    syncOn: "Synced with the Seven Senses",
+    syncOff: "Seven Senses at rest",
+    probeHint: "Tap a channel on the scope to probe the Seven Senses",
     feedTitle: "Reconstruction feed",
     feedLabel: "Latest system updates",
     feed: [
@@ -267,6 +288,8 @@ const DE: SovereignCopy = {
     open: "Tor offen",
     selectHint: "Wähle ein Tor",
     streamNote: "Signale sind lokal und nur sichtbar; nichts wird an einen Server gesendet.",
+    syncedWithRadar: "Mit dem Aufbau-Radar synchron",
+    radarProbe: "Radar-Sonde",
     gifts: [
       "Sieht die Spur vor der Nachricht.",
       "Hört die Kunde und prüft sie dann.",
@@ -287,6 +310,11 @@ const DE: SovereignCopy = {
       { name: "Sudan", status: "In Beobachtung", note: "Empfangskanal offen" },
     ],
     awaiting: "Warten auf ein belegtes Signal",
+    lastSignalLabel: "Letztes Signal",
+    zoneIncoming: "Signal eingehend · in Prüfung",
+    syncOn: "Mit den sieben Sinnen synchron",
+    syncOff: "Sieben Sinne ruhen",
+    probeHint: "Tippe einen Kanal auf dem Schirm an, um die sieben Sinne zu sondieren",
     feedTitle: "Aufbau-Ticker",
     feedLabel: "Neueste System-Updates",
     feed: [
@@ -356,6 +384,8 @@ const FR: SovereignCopy = {
     open: "Porte ouverte",
     selectHint: "Choisissez une porte",
     streamNote: "Les signaux sont locaux et visuels uniquement ; rien n’est envoyé à un serveur.",
+    syncedWithRadar: "Synchronisé avec le radar de reconstruction",
+    radarProbe: "Sonde du radar",
     gifts: [
       "Voit la trace avant la nouvelle.",
       "Entend la nouvelle puis la vérifie.",
@@ -376,6 +406,11 @@ const FR: SovereignCopy = {
       { name: "Soudan", status: "En veille", note: "Canal d’écoute ouvert" },
     ],
     awaiting: "En attente d’un signal vérifié",
+    lastSignalLabel: "Dernier signal",
+    zoneIncoming: "Signal entrant · en vérification",
+    syncOn: "Synchronisé avec les sept sens",
+    syncOff: "Les sept sens au repos",
+    probeHint: "Touchez un canal sur l’écran pour sonder les sept sens",
     feedTitle: "Fil de la reconstruction",
     feedLabel: "Dernières mises à jour du système",
     feed: [
@@ -450,6 +485,8 @@ const ES: SovereignCopy = {
     open: "Puerta abierta",
     selectHint: "Elige una puerta",
     streamNote: "Las señales son locales y solo visuales; nada se envía a ningún servidor.",
+    syncedWithRadar: "Sincronizado con el radar de reconstrucción",
+    radarProbe: "Sonda del radar",
     gifts: [
       "Ve la huella antes que la noticia.",
       "Oye la noticia y luego la verifica.",
@@ -470,6 +507,11 @@ const ES: SovereignCopy = {
       { name: "Sudán", status: "En escucha", note: "Canal de escucha abierto" },
     ],
     awaiting: "A la espera de una señal verificada",
+    lastSignalLabel: "Última señal",
+    zoneIncoming: "Señal entrante · en verificación",
+    syncOn: "Sincronizado con los siete sentidos",
+    syncOff: "Los siete sentidos en reposo",
+    probeHint: "Toca un canal en la pantalla para sondear los siete sentidos",
     feedTitle: "Hilo de la reconstrucción",
     feedLabel: "Últimas actualizaciones del sistema",
     feed: [
@@ -543,6 +585,8 @@ const IT: SovereignCopy = {
     open: "Porta aperta",
     selectHint: "Scegli una porta",
     streamNote: "I segnali sono locali e solo visivi; nulla viene inviato a un server.",
+    syncedWithRadar: "Sincronizzato con il radar di ricostruzione",
+    radarProbe: "Sonda del radar",
     gifts: [
       "Vede la traccia prima della notizia.",
       "Ascolta la notizia e poi la verifica.",
@@ -563,6 +607,11 @@ const IT: SovereignCopy = {
       { name: "Sudan", status: "In ascolto", note: "Canale di ascolto aperto" },
     ],
     awaiting: "In attesa di un segnale verificato",
+    lastSignalLabel: "Ultimo segnale",
+    zoneIncoming: "Segnale in arrivo · in verifica",
+    syncOn: "Sincronizzato con i sette sensi",
+    syncOff: "I sette sensi a riposo",
+    probeHint: "Tocca un canale sullo schermo per sondare i sette sensi",
     feedTitle: "Flusso della ricostruzione",
     feedLabel: "Ultimi aggiornamenti del sistema",
     feed: [

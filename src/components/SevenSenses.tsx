@@ -1,53 +1,21 @@
-import { useEffect, useState } from "react";
-import { Apple, Binoculars, Ear, Eye, Hand, Lightbulb, Wind } from "lucide-react";
+import { useState } from "react";
+import { Apple, Binoculars, Ear, Eye, Hand, Lightbulb, Radio, Wind } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuranVerse } from "@/components/QuranVerse";
+import { useSignalSync } from "@/lib/signal-sync-context";
 import { useLocale } from "@/lib/locale-context";
 import { sovereignCopy } from "@/lib/sovereign";
 
 const GATE_ICONS = [Eye, Ear, Wind, Apple, Hand, Binoculars, Lightbulb] as const;
 
-// The stride is coprime with the seven gates, so consecutive signals visit
-// every gate in turn instead of looping over a subset.
-const GATE_STRIDE = 3;
-const SIGNAL_MS = 1600;
-const PULSE_MS = 1200;
-
 export function SevenSenses() {
   const { locale, copy } = useLocale();
   const senses = copy.senses;
-  const engine = sovereignCopy(locale).sensesEngine;
-  const [running, setRunning] = useState(false);
+  const sovereign = sovereignCopy(locale);
+  const engine = sovereign.sensesEngine;
+  const zones = sovereign.radar.zones;
+  const { running, toggleRunning, pulse, lastPulse } = useSignalSync();
   const [selected, setSelected] = useState<number | null>(null);
-  const [signal, setSignal] = useState<{ gate: number; seq: number } | null>(null);
-  const [lastSignal, setLastSignal] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!running) {
-      setSignal(null);
-      return;
-    }
-
-    let cursor = -1;
-    let seq = 0;
-    let clearTimer: number | undefined;
-
-    const emit = () => {
-      cursor = (cursor + GATE_STRIDE) % GATE_ICONS.length;
-      seq += 1;
-      setSignal({ gate: cursor, seq });
-      setLastSignal(cursor);
-      if (clearTimer !== undefined) window.clearTimeout(clearTimer);
-      clearTimer = window.setTimeout(() => setSignal(null), PULSE_MS);
-    };
-
-    emit();
-    const interval = window.setInterval(emit, SIGNAL_MS);
-    return () => {
-      window.clearInterval(interval);
-      if (clearTimer !== undefined) window.clearTimeout(clearTimer);
-    };
-  }, [running]);
 
   return (
     <section
@@ -64,6 +32,12 @@ export function SevenSenses() {
           <p className="mt-2 text-sm leading-7 text-white/55">{engine.body}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          {running && (
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-[#f5d27a]">
+              <Radio aria-hidden className="size-3.5" />
+              {engine.syncedWithRadar}
+            </span>
+          )}
           <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-[11px] text-white/60">
             <span
               aria-hidden
@@ -74,7 +48,7 @@ export function SevenSenses() {
             {running ? engine.running : engine.idle}
           </span>
           <Button
-            onClick={() => setRunning((active) => !active)}
+            onClick={toggleRunning}
             aria-pressed={running}
             variant={running ? "outline" : "default"}
             className={
@@ -95,7 +69,8 @@ export function SevenSenses() {
       >
         {senses.items.map((sense, index) => {
           const Icon = GATE_ICONS[index] ?? Eye;
-          const pulsing = signal?.gate === index;
+          const activePulse = pulse && pulse.gate === index ? pulse : null;
+          const pulsing = activePulse !== null;
           const opened = selected === index;
           return (
             <button
@@ -111,9 +86,9 @@ export function SevenSenses() {
                     : "border-white/10 bg-black/15 hover:border-white/25"
               }`}
             >
-              {pulsing && (
+              {activePulse && (
                 <span
-                  key={signal.seq}
+                  key={activePulse.seq}
                   aria-hidden
                   className="sense-pulse pointer-events-none absolute inset-0 rounded-2xl"
                 />
@@ -138,10 +113,10 @@ export function SevenSenses() {
               <span className="mt-1 block text-[10px] text-white/40">
                 {senses.surahKey} · {sense.key}
               </span>
-              {pulsing && (
+              {activePulse && (
                 <span className="relative mt-2 flex items-center gap-1.5 text-[10px] text-[#f5d27a]">
                   <span aria-hidden className="radar-ping size-1.5 rounded-full bg-[#f5d27a]" />
-                  {engine.signalIncoming}
+                  {activePulse.origin === "probe" ? engine.radarProbe : engine.signalIncoming}
                 </span>
               )}
               {opened && (
@@ -162,9 +137,9 @@ export function SevenSenses() {
           <span aria-hidden className="h-px w-3 bg-[#f5d27a]/50" />
           {engine.selectHint}
         </span>
-        {running && lastSignal !== null && (
+        {running && lastPulse && (
           <span className="text-[#f5d27a]">
-            {engine.lastSignal}: {senses.items[lastSignal].name}
+            {engine.lastSignal}: {senses.items[lastPulse.gate].name} → {zones[lastPulse.zone].name}
           </span>
         )}
         <span>{engine.streamNote}</span>
