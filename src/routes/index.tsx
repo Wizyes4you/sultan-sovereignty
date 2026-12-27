@@ -14,6 +14,7 @@ import { SovereignHeader, type WalletState } from "@/components/SovereignHeader"
 import { useLocale } from "@/lib/locale-context";
 import { authenticatePi, establishSession, initPi } from "@/lib/pi-client";
 import { sovereignCopy } from "@/lib/sovereign";
+import { throneCopy } from "@/lib/throne";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -191,6 +192,9 @@ function Index() {
               <span>{footer.line2}</span>
             </div>
             <nav aria-label={nav.home} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <Link to="/throne" className="transition-colors hover:text-[#f5d27a]">
+                {throneCopy(locale).nav}
+              </Link>
               <Link to="/contact" className="transition-colors hover:text-[#f5d27a]">
                 {nav.contact}
               </Link>
