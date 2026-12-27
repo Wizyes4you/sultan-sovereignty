@@ -1,43 +1,30 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, HandCoins, HeartPulse, Radar, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, HandCoins, Radar, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/lib/covenant";
 import { NUMERALS, sovereignCopy } from "@/lib/sovereign";
-import type { ThroneCopy, ThroneModule, ThroneModuleId } from "@/lib/throne";
+import type {
+  ThroneCopy,
+  ThroneModuleCopy,
+  ThroneStaticModule,
+  ThroneStaticModuleId,
+} from "@/lib/throne";
 
-const MODULE_ICONS: Record<ThroneModuleId, typeof HeartPulse> = {
-  pioneerPulse: HeartPulse,
+const MODULE_ICONS: Record<ThroneStaticModuleId, typeof HandCoins> = {
   zakatFlow: HandCoins,
   reconstructionRadar: Radar,
   protectionLevel: ShieldCheck,
 };
 
-const PULSE_BARS = [
-  10, 22, 14, 30, 18, 40, 26, 52, 34, 20, 44, 68, 50, 28, 18, 36, 24, 14, 20, 42, 58, 34, 22, 30,
-  46, 24, 16, 12,
-];
-
 const PROTECTION_TILES = Array.from({ length: NUMERALS.modules }, (_, index) => index);
 
-function PulseVisual({ active }: { active: boolean }) {
-  return (
-    <div aria-hidden className="flex h-16 items-end gap-1" dir="ltr">
-      {PULSE_BARS.map((height, index) => (
-        <span
-          key={index}
-          className={`throne-bar w-full flex-1 rounded-sm bg-[linear-gradient(to_top,rgba(201,161,74,.35),#f5d27a)] ${
-            active ? "opacity-100" : "opacity-60"
-          }`}
-          style={{
-            height: `${height}%`,
-            animationDelay: `${(index % 7) * 110}ms`,
-            animationDuration: `${1.1 + (index % 4) * 0.2}s`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
+export type ThroneStatusTone = "live" | "idle" | "offline";
+
+const STATUS_DOT: Record<ThroneStatusTone, string> = {
+  live: "bg-emerald-300 shadow-[0_0_8px_#34d399]",
+  idle: "bg-[#f5d27a]/70",
+  offline: "bg-white/30",
+};
 
 function ZakatVisual({ active }: { active: boolean }) {
   return (
@@ -104,25 +91,37 @@ function ProtectionVisual({ label }: { label: string }) {
   );
 }
 
-interface ThroneModuleCardProps {
-  module: ThroneModule;
-  copy: ThroneCopy;
-  locale: Locale;
+interface ThroneModuleLayoutProps {
+  icon: ReactNode;
+  title: string;
+  code: string;
+  spec: string;
+  status: string;
+  statusTone: ThroneStatusTone;
   active: boolean;
+  visual: ReactNode;
+  value: string;
+  unit: string;
+  note: string;
+  footer?: ReactNode;
+  children?: ReactNode;
 }
 
-export function ThroneModuleCard({ module, copy, locale, active }: ThroneModuleCardProps) {
-  const m = copy.modules[module.id];
-  const panel = copy.panel;
-  const Icon = MODULE_ICONS[module.id];
-  const zones = sovereignCopy(locale).radar.zones.map((zone) => zone.name);
-
-  let visual: ReactNode;
-  if (module.id === "pioneerPulse") visual = <PulseVisual active={active} />;
-  else if (module.id === "zakatFlow") visual = <ZakatVisual active={active} />;
-  else if (module.id === "reconstructionRadar") visual = <RadarVisual zones={zones} />;
-  else visual = <ProtectionVisual label={panel.matrixLabel} />;
-
+export function ThroneModuleLayout({
+  icon,
+  title,
+  code,
+  spec,
+  status,
+  statusTone,
+  active,
+  visual,
+  value,
+  unit,
+  note,
+  footer,
+  children,
+}: ThroneModuleLayoutProps) {
   return (
     <article
       className={`sultan-glass flex flex-col rounded-3xl p-5 transition-shadow duration-500 ${
@@ -132,63 +131,101 @@ export function ThroneModuleCard({ module, copy, locale, active }: ThroneModuleC
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-[#f5d27a]/25 bg-[#f5d27a]/[.08] text-[#f5d27a]">
-            <Icon className="size-5" aria-hidden />
+            {icon}
           </span>
           <div>
-            <h3 className="text-base font-semibold">{m.title}</h3>
+            <h3 className="text-base font-semibold">{title}</h3>
             <p
               className="mt-0.5 font-mono text-[10px] tracking-[.12em] text-[#f5d27a]/75"
               dir="ltr"
             >
-              {module.code}
+              {code}
             </p>
           </div>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-black/20 px-2.5 py-1 text-[10px] text-white/60">
-          <span
-            aria-hidden
-            className={`size-1.5 rounded-full ${
-              active ? "bg-emerald-300 shadow-[0_0_8px_#34d399]" : "bg-[#f5d27a]/70"
-            }`}
-          />
-          {m.status}
+          <span aria-hidden className={`size-1.5 rounded-full ${STATUS_DOT[statusTone]}`} />
+          {status}
         </span>
       </div>
 
       <p className="mt-4 font-mono text-[10px] uppercase tracking-[.16em] text-white/35" dir="ltr">
-        {module.spec}
+        {spec}
       </p>
 
       <div className="mt-4">{visual}</div>
 
       <div className="mt-4 flex flex-wrap items-baseline gap-2">
-        <p className="sultan-gold-text text-3xl font-semibold leading-none">{m.value}</p>
-        <p className="text-[11px] text-white/50">{m.unit}</p>
+        <p className="sultan-gold-text text-3xl font-semibold leading-none">{value}</p>
+        <p className="text-[11px] text-white/50">{unit}</p>
       </div>
 
-      <p className="mt-3 text-[11px] leading-5 text-white/45">{m.note}</p>
+      {children}
 
-      {module.id === "reconstructionRadar" && (
-        <Link
-          to="/"
-          hash="radar"
-          className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#f5d27a] underline-offset-4 transition-colors hover:underline"
-        >
-          {panel.radarLink}
-          <ArrowUpRight className="size-3.5" aria-hidden />
-        </Link>
-      )}
+      <p className="mt-3 text-[11px] leading-5 text-white/45">{note}</p>
 
-      {module.id === "zakatFlow" && (
-        <Link
-          to="/"
-          hash="payment"
-          className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#f5d27a] underline-offset-4 transition-colors hover:underline"
-        >
-          {panel.zakatLink}
-          <ArrowUpRight className="size-3.5" aria-hidden />
-        </Link>
-      )}
+      {footer}
     </article>
+  );
+}
+
+interface ThroneModuleCardProps {
+  module: ThroneStaticModule;
+  copy: ThroneCopy;
+  locale: Locale;
+  active: boolean;
+}
+
+export function ThroneModuleCard({ module, copy, locale, active }: ThroneModuleCardProps) {
+  const m: ThroneModuleCopy = copy.modules[module.id];
+  const panel = copy.panel;
+  const Icon = MODULE_ICONS[module.id];
+  const zones = sovereignCopy(locale).radar.zones.map((zone) => zone.name);
+
+  let visual: ReactNode;
+  if (module.id === "zakatFlow") visual = <ZakatVisual active={active} />;
+  else if (module.id === "reconstructionRadar") visual = <RadarVisual zones={zones} />;
+  else visual = <ProtectionVisual label={panel.matrixLabel} />;
+
+  let footer: ReactNode;
+  if (module.id === "reconstructionRadar") {
+    footer = (
+      <Link
+        to="/"
+        hash="radar"
+        className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#f5d27a] underline-offset-4 transition-colors hover:underline"
+      >
+        {panel.radarLink}
+        <ArrowUpRight className="size-3.5" aria-hidden />
+      </Link>
+    );
+  } else if (module.id === "zakatFlow") {
+    footer = (
+      <Link
+        to="/"
+        hash="payment"
+        className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#f5d27a] underline-offset-4 transition-colors hover:underline"
+      >
+        {panel.zakatLink}
+        <ArrowUpRight className="size-3.5" aria-hidden />
+      </Link>
+    );
+  }
+
+  return (
+    <ThroneModuleLayout
+      icon={<Icon className="size-5" aria-hidden />}
+      title={m.title}
+      code={module.code}
+      spec={module.spec}
+      status={m.status}
+      statusTone={active ? "live" : "idle"}
+      active={active}
+      visual={visual}
+      value={m.value}
+      unit={m.unit}
+      note={m.note}
+      footer={footer}
+    />
   );
 }

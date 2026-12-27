@@ -2,13 +2,14 @@ import { useRef, useState } from "react";
 import { Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuranVerse } from "@/components/QuranVerse";
+import { PioneerPulseCard } from "@/components/PioneerPulseCard";
 import { ThroneModuleCard } from "@/components/ThroneModuleCard";
 import { useLocale } from "@/lib/locale-context";
 import {
   THRONE_ACCESS_CODE,
   THRONE_AUTHORITY,
-  THRONE_MODULES,
   THRONE_OPEN_OUTPUT,
+  THRONE_STATIC_MODULES,
   THRONE_TAG,
   THRONE_VERSE,
   THRONE_VIEW_CODE,
@@ -182,7 +183,8 @@ export function ThroneInterface() {
           {panel.modulesTitle}
         </h2>
         <div className="grid gap-4 lg:grid-cols-2">
-          {THRONE_MODULES.map((module) => (
+          <PioneerPulseCard copy={copy} active={gatesOpen} />
+          {THRONE_STATIC_MODULES.map((module) => (
             <ThroneModuleCard
               key={module.id}
               module={module}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COVENANT } from "../covenant";
+import { PULSE_LEDGER_WINDOW } from "../pi-pulse";
 import { QURAN } from "../quran";
 import {
   isThroneAccessCode,
@@ -8,6 +9,8 @@ import {
   THRONE_COPY,
   THRONE_MODULES,
   THRONE_OPEN_OUTPUT,
+  THRONE_PIONEER_MODULE,
+  THRONE_STATIC_MODULES,
   THRONE_VERSE,
   THRONE_VIEW_CODE,
 } from "../throne";
@@ -32,15 +35,18 @@ const stringsOf = (value: unknown): string[] => {
 };
 
 describe("throne directive", () => {
-  it("keeps the four modules and their spec codes in directive order", () => {
+  it("keeps the four modules in directive order", () => {
     expect(THRONE_MODULES.map((module) => module.id)).toEqual([
       "pioneerPulse",
       "zakatFlow",
       "reconstructionRadar",
       "protectionLevel",
     ]);
-    expect(THRONE_MODULES.map((module) => module.spec)).toEqual([
-      "TRACKING_60M_SOULS",
+  });
+
+  it("tracks the Pi mainnet ledger for the pulse instead of the 60M placeholder", () => {
+    expect(THRONE_PIONEER_MODULE.spec).toBe("PI_MAINNET_LEDGER_STREAM");
+    expect(THRONE_STATIC_MODULES.map((module) => module.spec)).toEqual([
       "PI_NETWORK_LIVE_STREAM",
       "GAZA_SUDAN_COORDINATES",
       "114_SURAH_ENCRYPTION",
@@ -85,14 +91,27 @@ describe("throne copy", () => {
     }
   });
 
-  it("declares every module number honestly in every locale", () => {
+  it("names the live ledger source and the missing pioneer count in every locale", () => {
+    for (const locale of COVENANT.locales) {
+      const pulse = THRONE_COPY[locale].modules.pioneerPulse;
+      expect(pulse.unit).toContain("Pi");
+      expect(pulse.noteLive).toContain("Horizon");
+      expect(pulse.noteLive).toContain(String(PULSE_LEDGER_WINDOW));
+      expect(pulse.noteLive).toContain("60");
+      expect(pulse.noteOffline).toContain("Horizon");
+    }
+  });
+
+  it("declares the remaining module numbers honestly in every locale", () => {
     for (const locale of COVENANT.locales) {
       const modules = THRONE_COPY[locale].modules;
-      expect(modules.pioneerPulse.value).toMatch(/60/);
-      expect(modules.pioneerPulse.note).toMatch(/placeholder|indicati|Platzhalter|نموذج|modello/i);
       expect(modules.zakatFlow.value).toMatch(/2[.,]5/);
+      expect(modules.reconstructionRadar.value).toMatch(
+        /قناتان|Two channels|Zwei Kanäle|Deux canaux|Dos canales|Due canali/,
+      );
       expect(modules.protectionLevel.value).toBe("114");
       expect(modules.protectionLevel.unit).toContain("19 × 6");
+      expect(modules.protectionLevel.note).toContain("YS-361");
     }
   });
 });

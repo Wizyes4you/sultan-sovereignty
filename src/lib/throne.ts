@@ -1,8 +1,9 @@
 // Data and copy for the Throne Interface (Sovereign Control Panel).
-// The module ids, spec codes, authority line, and OPEN_GATES output mirror the
-// throne directive; Arabic (ar-Mubin) is the source text, the other five
-// locales mirror its meaning. Numbers stay declared placeholders or local
-// streams — the panel never claims a live count it does not have.
+// The module ids, authority line, and OPEN_GATES output mirror the throne
+// directive; Arabic (ar-Mubin) is the source text, the other five locales
+// mirror its meaning. The Pioneers' Pulse is measured live from Pi's public
+// ledger API; every other number is a declared local or symbolic value, so
+// the panel never claims a count it does not have.
 import { COVENANT, type Locale } from "./covenant";
 
 export const THRONE_TAG = "THRONE_INTERFACE";
@@ -25,12 +26,27 @@ export interface ThroneModule {
   spec: string;
 }
 
-export const THRONE_MODULES: readonly ThroneModule[] = [
-  { id: "pioneerPulse", code: "PIONEER_PULSE", spec: "TRACKING_60M_SOULS" },
+export type ThroneStaticModuleId = Exclude<ThroneModuleId, "pioneerPulse">;
+export type ThroneStaticModule = ThroneModule & { id: ThroneStaticModuleId };
+
+// Pi publishes no pioneer count, so the pulse tracks the real Pi mainnet
+// ledger stream instead of the directive's 60M placeholder.
+export const THRONE_PIONEER_MODULE: ThroneModule & { id: "pioneerPulse" } = {
+  id: "pioneerPulse",
+  code: "PIONEER_PULSE",
+  spec: "PI_MAINNET_LEDGER_STREAM",
+};
+
+export const THRONE_STATIC_MODULES: readonly ThroneStaticModule[] = [
   { id: "zakatFlow", code: "ZAKAT_FLOW", spec: "PI_NETWORK_LIVE_STREAM" },
   { id: "reconstructionRadar", code: "RECONSTRUCTION_RADAR", spec: "GAZA_SUDAN_COORDINATES" },
   { id: "protectionLevel", code: "PROTECTION_LEVEL", spec: "114_SURAH_ENCRYPTION" },
-] as const;
+];
+
+export const THRONE_MODULES: readonly ThroneModule[] = [
+  THRONE_PIONEER_MODULE,
+  ...THRONE_STATIC_MODULES,
+];
 
 export function isThroneAccessCode(input: string): boolean {
   return input.trim().replace(/\s+/g, " ").toUpperCase() === THRONE_ACCESS_CODE;
@@ -42,6 +58,25 @@ export interface ThroneModuleCopy {
   unit: string;
   status: string;
   note: string;
+}
+
+// The pulse card fills value, status, and note from the live ledger response.
+export interface PioneerPulseCopy {
+  title: string;
+  unit: string;
+  statusLive: string;
+  statusWaiting: string;
+  statusOffline: string;
+  noteLive: string;
+  noteOffline: string;
+  ledgerLabel: string;
+}
+
+export interface ThroneModulesCopy {
+  pioneerPulse: PioneerPulseCopy;
+  zakatFlow: ThroneModuleCopy;
+  reconstructionRadar: ThroneModuleCopy;
+  protectionLevel: ThroneModuleCopy;
 }
 
 export interface ThroneCopy {
@@ -84,7 +119,7 @@ export interface ThroneCopy {
     logOpen: string;
     backHome: string;
   };
-  modules: Record<ThroneModuleId, ThroneModuleCopy>;
+  modules: ThroneModulesCopy;
 }
 
 const AR: ThroneCopy = {
@@ -108,7 +143,7 @@ const AR: ThroneCopy = {
   panel: {
     eyebrow: "لوحة السيادة",
     title: "واجهة العرش",
-    body: "أربع وحدات ترصد مجرى المنظومة من عرش واحد: نبض الرعاة، ومجرى الزكاة على شبكة Pi، ورادار الإعمار لغزة والسودان، وطبقة الحماية 114. كل رقم هنا معلن: إما نموذج قيد الإعداد أو بثّ محلي على هذه الشاشة.",
+    body: "أربع وحدات ترصد مجرى المنظومة من عرش واحد: نبض الرعاة، ومجرى الزكاة على شبكة Pi، ورادار الإعمار لغزة والسودان، وطبقة الحماية 114. كل رقم هنا معلن المصدر: بثّ حيّ من شبكة Pi، أو حركة محلية على هذه الشاشة، أو رمز ثابت.",
     authorityLabel: "الأمر الجامع",
     viewLabel: "العرض",
     viewValue: "شفافية كاملة",
@@ -134,10 +169,14 @@ const AR: ThroneCopy = {
   modules: {
     pioneerPulse: {
       title: "نبض الرعاة",
-      value: "60 مليون",
-      unit: "رائد · نموذج قيد الإعداد",
-      status: "قيد الإعداد",
-      note: "نموذج الرعاة معلن قيد الإعداد وليس حصرًا حيًّا؛ يعدّ المنظومة لا الأشخاص.",
+      unit: "معاملة/دقيقة · شبكة Pi الرئيسية",
+      statusLive: "بثّ حيّ",
+      statusWaiting: "جارٍ القياس",
+      statusOffline: "تعذّر الاتصال",
+      noteLive:
+        "يُقاس حيًّا من واجهة Horizon الرسمية لشبكة Pi: مجموع المعاملات في آخر 28 دفترًا (نحو 140 ثانية). لا تنشر Pi عددًا رسميًّا للرعاة، لذا لا يظهر هنا رقم 60 مليون.",
+      noteOffline: "تعذّر بلوغ واجهة Horizon الرسمية الآن؛ لا يُعرض رقم بديل.",
+      ledgerLabel: "آخر دفتر",
     },
     zakatFlow: {
       title: "مجرى الزكاة",
@@ -184,7 +223,7 @@ const EN: ThroneCopy = {
   panel: {
     eyebrow: "Sovereign dashboard",
     title: "The Throne Interface",
-    body: "Four modules watch the system's flow from one throne: the pioneers' pulse, the zakat stream on Pi Network, the reconstruction radar for Gaza and Sudan, and the 114 protection layer. Every number here is declared: either a placeholder in preparation or a local, on-screen stream.",
+    body: "Four modules watch the system's flow from one throne: the pioneers' pulse, the zakat stream on Pi Network, the reconstruction radar for Gaza and Sudan, and the 114 protection layer. Every number here names its source: a live stream from Pi's network, a local on-screen animation, or a fixed symbol.",
     authorityLabel: "Authority",
     viewLabel: "View",
     viewValue: "Full transparency",
@@ -211,10 +250,15 @@ const EN: ThroneCopy = {
   modules: {
     pioneerPulse: {
       title: "Pioneers' pulse",
-      value: "60 million",
-      unit: "pioneers · placeholder model",
-      status: "In preparation",
-      note: "The pioneer model is a declared placeholder in preparation, not a live count; it counts the system, not people.",
+      unit: "transactions/min · Pi mainnet",
+      statusLive: "Live stream",
+      statusWaiting: "Measuring",
+      statusOffline: "Offline",
+      noteLive:
+        "Measured live from Pi's official Horizon API: every transaction across the last 28 ledgers (~140 seconds). Pi publishes no official pioneer count, so the 60 million figure is not shown.",
+      noteOffline:
+        "Pi's official Horizon API could not be reached just now; no substitute number is shown.",
+      ledgerLabel: "Latest ledger",
     },
     zakatFlow: {
       title: "Zakat stream",
@@ -261,7 +305,7 @@ const DE: ThroneCopy = {
   panel: {
     eyebrow: "Souveränitätskonsole",
     title: "Die Thron-Schnittstelle",
-    body: "Vier Module beobachten den Fluss des Systems von einem Thron aus: den Puls der Pioniere, den Zakat-Strom auf Pi Network, das Aufbau-Radar für Gaza und Sudan und die 114-Schutzschicht. Jede Zahl hier ist deklariert: entweder ein Platzhalter in Vorbereitung oder ein lokaler Strom auf dem Bildschirm.",
+    body: "Vier Module beobachten den Fluss des Systems von einem Thron aus: den Puls der Pioniere, den Zakat-Strom auf Pi Network, das Aufbau-Radar für Gaza und Sudan und die 114-Schutzschicht. Jede Zahl hier nennt ihre Quelle: ein Live-Strom aus Pis Netzwerk, eine lokale Animation auf dem Bildschirm oder ein festes Symbol.",
     authorityLabel: "Anordnung",
     viewLabel: "Ansicht",
     viewValue: "Volle Transparenz",
@@ -288,10 +332,15 @@ const DE: ThroneCopy = {
   modules: {
     pioneerPulse: {
       title: "Pionier-Puls",
-      value: "60 Millionen",
-      unit: "Pioniere · Platzhaltermodell",
-      status: "In Vorbereitung",
-      note: "Das Pioniermodell ist ein erklärter Platzhalter in Vorbereitung, keine Live-Zählung; es zählt das System, nicht Menschen.",
+      unit: "Transaktionen/Min. · Pi Mainnet",
+      statusLive: "Live-Strom",
+      statusWaiting: "Wird gemessen",
+      statusOffline: "Offline",
+      noteLive:
+        "Live über die offizielle Horizon-API von Pi gemessen: alle Transaktionen der letzten 28 Ledger (rund 140 Sekunden). Pi veröffentlicht keine offizielle Pionier-Zahl, daher wird die 60-Millionen-Angabe nicht angezeigt.",
+      noteOffline:
+        "Die offizielle Horizon-API von Pi war eben nicht erreichbar; es wird keine Ersatzzahl angezeigt.",
+      ledgerLabel: "Letztes Ledger",
     },
     zakatFlow: {
       title: "Zakat-Strom",
@@ -338,7 +387,7 @@ const FR: ThroneCopy = {
   panel: {
     eyebrow: "Console de souveraineté",
     title: "L’interface du Trône",
-    body: "Quatre modules observent le flux du système depuis un seul trône : le pouls des pionniers, le flux de zakât sur Pi Network, le radar de reconstruction pour Gaza et le Soudan, et la couche de protection 114. Chaque chiffre ici est déclaré : soit une valeur indicative en préparation, soit un flux local à l’écran.",
+    body: "Quatre modules observent le flux du système depuis un seul trône : le pouls des pionniers, le flux de zakât sur Pi Network, le radar de reconstruction pour Gaza et le Soudan, et la couche de protection 114. Chaque chiffre ici nomme sa source : un flux en direct depuis le réseau Pi, une animation locale à l’écran ou un symbole fixe.",
     authorityLabel: "Autorité",
     viewLabel: "Vue",
     viewValue: "Transparence totale",
@@ -365,10 +414,15 @@ const FR: ThroneCopy = {
   modules: {
     pioneerPulse: {
       title: "Pouls des pionniers",
-      value: "60 millions",
-      unit: "pionniers · modèle indicatif",
-      status: "En préparation",
-      note: "Le modèle des pionniers est une valeur indicative déclarée en préparation, pas un recensement en direct ; il compte le système, pas les personnes.",
+      unit: "transactions/min · Pi mainnet",
+      statusLive: "Flux en direct",
+      statusWaiting: "Mesure en cours",
+      statusOffline: "Hors ligne",
+      noteLive:
+        "Mesuré en direct depuis l’API Horizon officielle de Pi : toutes les transactions des 28 derniers registres (environ 140 secondes). Pi ne publie aucun nombre officiel de pionniers, donc le chiffre de 60 millions n’est pas affiché.",
+      noteOffline:
+        "L’API Horizon officielle de Pi est injoignable pour l’instant ; aucun chiffre de remplacement n’est affiché.",
+      ledgerLabel: "Dernier registre",
     },
     zakatFlow: {
       title: "Flux de zakât",
@@ -415,7 +469,7 @@ const ES: ThroneCopy = {
   panel: {
     eyebrow: "Panel de soberanía",
     title: "La interfaz del Trono",
-    body: "Cuatro módulos vigilan el flujo del sistema desde un solo trono: el pulso de los pioneros, el flujo de zakat en Pi Network, el radar de reconstrucción para Gaza y Sudán y la capa de protección 114. Cada cifra aquí está declarada: o es un valor indicativo en preparación o es un flujo local en pantalla.",
+    body: "Cuatro módulos vigilan el flujo del sistema desde un solo trono: el pulso de los pioneros, el flujo de zakat en Pi Network, el radar de reconstrucción para Gaza y Sudán y la capa de protección 114. Cada cifra aquí declara su fuente: un flujo en vivo desde la red Pi, una animación local en pantalla o un símbolo fijo.",
     authorityLabel: "Autoridad",
     viewLabel: "Vista",
     viewValue: "Transparencia total",
@@ -442,10 +496,15 @@ const ES: ThroneCopy = {
   modules: {
     pioneerPulse: {
       title: "Pulso de los pioneros",
-      value: "60 millones",
-      unit: "pioneros · valor indicativo",
-      status: "En preparación",
-      note: "El modelo de pioneros es un valor indicativo declarado en preparación, no un recuento en vivo; cuenta el sistema, no a las personas.",
+      unit: "transacciones/min · Pi mainnet",
+      statusLive: "Flujo en vivo",
+      statusWaiting: "Midiendo",
+      statusOffline: "Sin conexión",
+      noteLive:
+        "Medido en vivo desde la API Horizon oficial de Pi: todas las transacciones de los últimos 28 libros (unos 140 segundos). Pi no publica un recuento oficial de pioneros, así que la cifra de 60 millones no se muestra.",
+      noteOffline:
+        "No se pudo contactar con la API Horizon oficial de Pi en este momento; no se muestra ninguna cifra sustituta.",
+      ledgerLabel: "Último libro",
     },
     zakatFlow: {
       title: "Flujo de zakat",
@@ -492,7 +551,7 @@ const IT: ThroneCopy = {
   panel: {
     eyebrow: "Console di sovranità",
     title: "L’interfaccia del Trono",
-    body: "Quattro moduli osservano il flusso del sistema da un solo trono: il polso dei pionieri, il flusso di zakāt su Pi Network, il radar di ricostruzione per Gaza e Sudan e il livello di protezione 114. Ogni numero qui è dichiarato: o è un valore indicativo in preparazione o è un flusso locale sullo schermo.",
+    body: "Quattro moduli osservano il flusso del sistema da un solo trono: il polso dei pionieri, il flusso di zakāt su Pi Network, il radar di ricostruzione per Gaza e Sudan e il livello di protezione 114. Ogni numero qui dichiara la sua fonte: un flusso live dalla rete Pi, un’animazione locale sullo schermo o un simbolo fisso.",
     authorityLabel: "Autorità",
     viewLabel: "Vista",
     viewValue: "Trasparenza totale",
@@ -519,10 +578,15 @@ const IT: ThroneCopy = {
   modules: {
     pioneerPulse: {
       title: "Polso dei pionieri",
-      value: "60 milioni",
-      unit: "pionieri · modello indicativo",
-      status: "In preparazione",
-      note: "Il modello dei pionieri è un valore indicativo dichiarato in preparazione, non un conteggio in tempo reale; conta il sistema, non le persone.",
+      unit: "transazioni/min · Pi mainnet",
+      statusLive: "Flusso live",
+      statusWaiting: "Misurazione",
+      statusOffline: "Offline",
+      noteLive:
+        "Misurato in diretta dall’API Horizon ufficiale di Pi: tutte le transazioni degli ultimi 28 registri (circa 140 secondi). Pi non pubblica un conteggio ufficiale dei pionieri, quindi la cifra di 60 milioni non viene mostrata.",
+      noteOffline:
+        "Non è stato possibile raggiungere l’API Horizon ufficiale di Pi in questo momento; non viene mostrato alcun numero sostitutivo.",
+      ledgerLabel: "Ultimo registro",
     },
     zakatFlow: {
       title: "Flusso di zakāt",
