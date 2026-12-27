@@ -3,6 +3,7 @@ import { Radio, Wallet } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import { COVENANT } from "@/lib/covenant";
+import { genesisCopy } from "@/lib/genesis";
 import { useLocale } from "@/lib/locale-context";
 import { pillarsCopy } from "@/lib/pillars";
 import { sovereignCopy } from "@/lib/sovereign";
@@ -20,6 +21,7 @@ export function SovereignHeader({ wallet, username, onConnect }: SovereignHeader
   const { locale, copy } = useLocale();
   const { nav, header, common } = copy;
   const sovereignNav = sovereignCopy(locale).nav;
+  const genesisNav = genesisCopy(locale).nav;
   const pillarsNav = pillarsCopy(locale).nav;
   const throneNav = throneCopy(locale).nav;
 
@@ -64,6 +66,9 @@ export function SovereignHeader({ wallet, username, onConnect }: SovereignHeader
         >
           <a href="#palace" className="transition-colors hover:text-[#f5d27a]">
             {sovereignNav.palace}
+          </a>
+          <a href="#genesis" className="transition-colors hover:text-[#f5d27a]">
+            {genesisNav}
           </a>
           <a href="#gates" className="transition-colors hover:text-[#f5d27a]">
             {nav.gates}
