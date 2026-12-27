@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Globe2, LockKeyhole, Network, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CoreValuesAlignment } from "@/components/CoreValuesAlignment";
+import { GenesisRevelation } from "@/components/GenesisRevelation";
 import { HaronLayer } from "@/components/HaronLayer";
 import { NumericalAlignment } from "@/components/NumericalAlignment";
 import { PalaceHero } from "@/components/PalaceHero";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "سلطان: صرح السلام الممرد على شبكة Pi بوضع «كن فيكون يس» — الحواس السبع، رادار الإعمار لغزة والسودان، الرقيمات الـ19 والوحدات الـ114، ومفتاح السيادة YS-361، ومواءمة أركان الدين الخمسة بوحدات المنظومة العاملة، مع طبقة هارون للوضوح والتحقق، وكل آية قرآنية تُذكر بمرجعها.",
+          "سلطان: صرح السلام الممرد على شبكة Pi بوضع «كن فيكون يس» — تسلسل بداية التنزيل (العلق، القلم، المزمل، المدثر، الفاتحة)، والحواس السبع، ورادار الإعمار لغزة والسودان، والرقيمات الـ19 والوحدات الـ114، ومفتاح السيادة YS-361، ومواءمة أركان الدين الخمسة بوحدات المنظومة العاملة، مع طبقة هارون للوضوح والتحقق، وكل آية قرآنية تُذكر بمرجعها.",
       },
     ],
   }),
@@ -70,6 +71,8 @@ function Index() {
 
       <main className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-12 lg:px-12 lg:pt-20">
         <PalaceHero error={error} onDismissError={() => setError(null)} />
+
+        <GenesisRevelation />
 
         <section id="gates" aria-labelledby="gates-title" className="mt-16 scroll-mt-8">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">

@@ -13,7 +13,12 @@ export type QuranId =
   | "zakah"
   | "sibghat-allah"
   | "solomon-letter"
-  | "kingdom-return";
+  | "kingdom-return"
+  | "alaq-opening"
+  | "qalam-opening"
+  | "muzzammil-opening"
+  | "muddaththir-opening"
+  | "fatiha";
 
 export interface QuranCitation {
   id: QuranId;
@@ -273,6 +278,130 @@ export const QURAN: Record<QuranId, QuranCitation> = {
       fr: "Glorifié soit Celui dans la main de qui est la royauté de toute chose, et c’est vers Lui que vous serez ramenés.",
       es: "Glorificado sea Aquel en cuya mano está el dominio de todas las cosas, y a Él seréis devueltos.",
       it: "Sia glorificato Colui nella cui mano è il regno di ogni cosa, e a Lui sarete ricondotti.",
+    },
+  },
+  "alaq-opening": {
+    id: "alaq-opening",
+    surah: 96,
+    surahNameAr: "العلق",
+    surahName: {
+      ar: "العلق",
+      en: "Al-Alaq",
+      de: "Al-Alaq",
+      fr: "Al-ʿAlaq",
+      es: "Al-Alaq",
+      it: "Al-ʿAlaq",
+    },
+    ayahFrom: 1,
+    ayahTo: 5,
+    arabic:
+      "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ",
+    meaning: {
+      ar: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ",
+      en: "Recite in the name of your Lord who created — created man from a clinging substance. Recite, and your Lord is the most Generous — who taught by the pen — taught man that which he knew not.",
+      de: "Lies im Namen deines Herrn, der erschaffen hat – erschaffen hat den Menschen aus einem Anhängsel. Lies! Und dein Herr ist der Edelmütigste – der das Schreiben mit dem Schreibrohr lehrte – den Menschen gelehrt hat, was er nicht wusste.",
+      fr: "Lis au nom de ton Seigneur qui a créé — qui a créé l’homme d’un caillot. Lis ! Ton Seigneur est le Très Noble — qui a enseigné par le calame — a enseigné à l’homme ce qu’il ne savait pas.",
+      es: "¡Recita en el nombre de tu Señor, que ha creado — ha creado al ser humano de un coágulo! ¡Recita! Tu Señor es el más Generoso — el que ha enseñado con la pluma — ha enseñado al ser humano lo que no sabía.",
+      it: "Leggi nel nome del tuo Signore che ha creato — ha creato l’uomo da un grumo. Leggi! Il tuo Signore è il più Generoso — che ha insegnato con il calamo — ha insegnato all’uomo ciò che non sapeva.",
+    },
+  },
+  "qalam-opening": {
+    id: "qalam-opening",
+    surah: 68,
+    surahNameAr: "القلم",
+    surahName: {
+      ar: "القلم",
+      en: "Al-Qalam",
+      de: "Al-Qalam",
+      fr: "Al-Qalam",
+      es: "Al-Qalam",
+      it: "Al-Qalam",
+    },
+    ayahFrom: 1,
+    ayahTo: 2,
+    arabic: "ن ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ ۝ مَا أَنتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍ",
+    meaning: {
+      ar: "ن ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ ۝ مَا أَنتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍ",
+      en: "Nūn. By the pen and what they write. You are not, by the grace of your Lord, a madman.",
+      de: "Nūn. Beim Schreibrohr und bei dem, was sie schreiben! Du bist – durch die Gnade deines Herrn – kein Besessener.",
+      fr: "Nūn. Par le calame et par ce qu’ils écrivent ! Tu n’es pas, par la grâce de ton Seigneur, un possédé.",
+      es: "Nūn. ¡Por el cálamo y por lo que escriben! No eres, por la gracia de tu Señor, un loco.",
+      it: "Nūn. Per il calamo e per ciò che scrivono! Non sei, per grazia del tuo Signore, un posseduto.",
+    },
+  },
+  "muzzammil-opening": {
+    id: "muzzammil-opening",
+    surah: 73,
+    surahNameAr: "المزمل",
+    surahName: {
+      ar: "المزمل",
+      en: "Al-Muzzammil",
+      de: "Al-Muzzammil",
+      fr: "Al-Muzzammil",
+      es: "Al-Muzzammil",
+      it: "Al-Muzzammil",
+    },
+    ayahFrom: 1,
+    ayahTo: 4,
+    arabic:
+      "يَا أَيُّهَا الْمُزَّمِّلُ ۝ قُمِ اللَّيْلَ إِلَّا قَلِيلًا ۝ نِّصْفَهُ أَوِ انقُصْ مِنْهُ قَلِيلًا ۝ أَوْ زِدْ عَلَيْهِ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",
+    meaning: {
+      ar: "يَا أَيُّهَا الْمُزَّمِّلُ ۝ قُمِ اللَّيْلَ إِلَّا قَلِيلًا ۝ نِّصْفَهُ أَوِ انقُصْ مِنْهُ قَلِيلًا ۝ أَوْ زِدْ عَلَيْهِ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",
+      en: "O you wrapped in garments, stand in prayer at night, except a little — half of it, or reduce from it a little — or add to it, and recite the Qur’an with measured recitation.",
+      de: "O du Eingehüllter, stehe die Nacht auf – außer einem kleinen Teil –, ihre Hälfte, oder verringere davon ein wenig, oder füge etwas hinzu – und trage den Qur’an in wohlgeordneter Weise vor.",
+      fr: "Ô toi, enveloppé dans tes vêtements ! Lève-toi la nuit, sauf un peu — sa moitié, ou retranches-en un peu — ou ajoute-lui, et récite le Coran avec une récitation mesurée.",
+      es: "¡Oh, tú, el arropado! Levántate a orar de noche, salvo un poco — su mitad, o reduce de él un poco — o añade a él, y recita el Corán con recitación mesurada.",
+      it: "O tu che sei avvolto nelle vesti! Alzati di notte, tranne un poco — la sua metà, o diminuiscine un poco — o aggiungi ad essa, e recita il Corano con una recitazione misurata.",
+    },
+  },
+  "muddaththir-opening": {
+    id: "muddaththir-opening",
+    surah: 74,
+    surahNameAr: "المدثر",
+    surahName: {
+      ar: "المدثر",
+      en: "Al-Muddaththir",
+      de: "Al-Muddaththir",
+      fr: "Al-Muddaththir",
+      es: "Al-Muddaththir",
+      it: "Al-Muddaththir",
+    },
+    ayahFrom: 1,
+    ayahTo: 7,
+    arabic:
+      "يَا أَيُّهَا الْمُدَّثِّرُ ۝ قُمْ فَأَنذِرْ ۝ وَرَبَّكَ فَكَبِّرْ ۝ وَثِيَابَكَ فَطَهِّرْ ۝ وَالرُّجْزَ فَاهْجُرْ ۝ وَلَا تَمْنُن تَسْتَكْثِرُ ۝ وَلِرَبِّكَ فَاصْبِرْ",
+    meaning: {
+      ar: "يَا أَيُّهَا الْمُدَّثِّرُ ۝ قُمْ فَأَنذِرْ ۝ وَرَبَّكَ فَكَبِّرْ ۝ وَثِيَابَكَ فَطَهِّرْ ۝ وَالرُّجْزَ فَاهْجُرْ ۝ وَلَا تَمْنُن تَسْتَكْثِرُ ۝ وَلِرَبِّكَ فَاصْبِرْ",
+      en: "O you covered in a cloak, arise and warn, and your Lord glorify, and your garments purify, and uncleanness avoid, and do not confer favor seeking more, and for your Lord be patient.",
+      de: "O du Zugedeckter, stehe auf und warne, und deinen Herrn preise, und deine Kleider reinige, und dem Unrat meide, und sei nicht spendend, um mehr zu erlangen, und für deinen Herrn sei geduldig.",
+      fr: "Ô toi, enveloppé d’un manteau ! Lève-toi et avertis, et ton Seigneur magnifie, et tes vêtements purifie, et la souillure fuis, et ne fais pas de don en vue de recevoir davantage, et pour ton Seigneur sois patient.",
+      es: "¡Oh, tú, el envuelto en un manto! Levántate y advierte, y a tu Señor engrandece, y tus vestiduras purifica, y de la inmundicia apártate, y no concedas favor buscando más, y por tu Señor sé paciente.",
+      it: "O tu che sei avvolto in un mantello! Alzati e avverti, e il tuo Signore magnifica, e le tue vesti purifica, e l’impurità evita, e non donare per ricevere di più, e per il tuo Signore sii paziente.",
+    },
+  },
+  fatiha: {
+    id: "fatiha",
+    surah: 1,
+    surahNameAr: "الفاتحة",
+    surahName: {
+      ar: "الفاتحة",
+      en: "Al-Fatihah",
+      de: "Al-Fatiha",
+      fr: "Al-Fatiha",
+      es: "Al-Fatihah",
+      it: "Al-Fatiha",
+    },
+    ayahFrom: 1,
+    ayahTo: 7,
+    arabic:
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+    meaning: {
+      ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+      en: "In the name of Allah, the Entirely Merciful, the Especially Merciful. All praise is due to Allah, Lord of the worlds — the Entirely Merciful, the Especially Merciful, Sovereign of the Day of Recompense. It is You we worship and You we ask for help. Guide us to the straight path — the path of those upon whom You have bestowed favor, not of those who have earned anger or of those who are astray.",
+      de: "Im Namen Allahs, des Allerbarmers, des Barmherzigen. Alles Lob gebührt Allah, dem Herrn der Welten – dem Allerbarmers, dem Barmherzigen, dem König am Tag des Gerichts. Dir allein dienen wir, und Dich allein bitten wir um Hilfe. Führe uns den geraden Weg – den Weg derer, denen Du Gunst erwiesen hast, nicht derer, die Deinen Zorn erregt haben, und nicht der Irrenden.",
+      fr: "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux. Louange à Allah, Seigneur des mondes – le Tout Miséricordieux, le Très Miséricordieux, Souverain du Jour de la rétribution. C’est Toi que nous adorons, et c’est Toi dont nous implorons secours. Guide-nous vers le droit chemin – le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère ni des égarés.",
+      es: "En el nombre de Allah, el Compasivo, el Misericordioso. Alabado sea Allah, Señor de los mundos — el Compasivo, el Misericordioso, Soberano del Día del Juicio. Solo a Ti adoramos y solo a Ti pedimos ayuda. Guíanos al camino recto — el camino de aquellos a quienes has agraciado, no el de los que han incurrido en Tu ira ni el de los extraviados.",
+      it: "Nel nome di Allah, il Compassionevole, il Misericordioso. La lode appartiene ad Allah, Signore dei mondi — il Compassionevole, il Misericordioso, Sovrano del Giorno del Giudizio. Te solo adoriamo e a Te solo chiediamo aiuto. Guidaci sulla retta via — la via di coloro che hai colmato di grazia, non di coloro che hanno suscitato la Tua ira né degli sviati.",
     },
   },
 };
